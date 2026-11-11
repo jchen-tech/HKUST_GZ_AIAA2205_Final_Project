@@ -1,0 +1,3647 @@
+{
+  "s1_threshold": 0.85,
+  "s2_threshold": 0.85,
+  "s1_min_images": 8,
+  "s2_min_images": 4,
+  "training": {
+    "images": 12000,
+    "s1_routed": 2896,
+    "s2_routed": 2446,
+    "s1_only": 450,
+    "global_fallback": 9104,
+    "s1_groups": [
+      {
+        "id": 1,
+        "images": 49,
+        "examples": [
+          "train_00109",
+          "train_00437",
+          "train_00511"
+        ],
+        "frequent_caption_words": [
+          [
+            "flying",
+            39
+          ],
+          [
+            "airplane",
+            27
+          ],
+          [
+            "blue",
+            26
+          ],
+          [
+            "air",
+            25
+          ],
+          [
+            "sky",
+            22
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "images": 10,
+        "examples": [
+          "train_00923",
+          "train_05057",
+          "train_05232"
+        ],
+        "frequent_caption_words": [
+          [
+            "closeup",
+            7
+          ],
+          [
+            "cat",
+            5
+          ],
+          [
+            "cat's",
+            5
+          ],
+          [
+            "green",
+            4
+          ],
+          [
+            "eyes",
+            3
+          ]
+        ]
+      },
+      {
+        "id": 3,
+        "images": 117,
+        "examples": [
+          "train_00140",
+          "train_00426",
+          "train_00510"
+        ],
+        "frequent_caption_words": [
+          [
+            "bus",
+            106
+          ],
+          [
+            "driving",
+            61
+          ],
+          [
+            "street",
+            61
+          ],
+          [
+            "white",
+            60
+          ],
+          [
+            "down",
+            60
+          ]
+        ]
+      },
+      {
+        "id": 4,
+        "images": 62,
+        "examples": [
+          "train_00925",
+          "train_00970",
+          "train_01052"
+        ],
+        "frequent_caption_words": [
+          [
+            "bus",
+            59
+          ],
+          [
+            "parked",
+            45
+          ],
+          [
+            "white",
+            27
+          ],
+          [
+            "lot",
+            21
+          ],
+          [
+            "parking",
+            20
+          ]
+        ]
+      },
+      {
+        "id": 5,
+        "images": 59,
+        "examples": [
+          "train_00098",
+          "train_00102",
+          "train_00180"
+        ],
+        "frequent_caption_words": [
+          [
+            "room",
+            47
+          ],
+          [
+            "living",
+            39
+          ],
+          [
+            "couch",
+            36
+          ],
+          [
+            "table",
+            20
+          ],
+          [
+            "coffee",
+            15
+          ]
+        ]
+      },
+      {
+        "id": 6,
+        "images": 101,
+        "examples": [
+          "train_00356",
+          "train_00416",
+          "train_00443"
+        ],
+        "frequent_caption_words": [
+          [
+            "motorcycle",
+            39
+          ],
+          [
+            "riding",
+            34
+          ],
+          [
+            "parked",
+            33
+          ],
+          [
+            "man",
+            26
+          ],
+          [
+            "red",
+            21
+          ]
+        ]
+      },
+      {
+        "id": 7,
+        "images": 116,
+        "examples": [
+          "train_00136",
+          "train_00160",
+          "train_00211"
+        ],
+        "frequent_caption_words": [
+          [
+            "cat",
+            89
+          ],
+          [
+            "grey",
+            41
+          ],
+          [
+            "eyes",
+            37
+          ],
+          [
+            "laying",
+            37
+          ],
+          [
+            "white",
+            36
+          ]
+        ]
+      },
+      {
+        "id": 8,
+        "images": 16,
+        "examples": [
+          "train_01075",
+          "train_01097",
+          "train_01209"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            16
+          ],
+          [
+            "riding",
+            11
+          ],
+          [
+            "woman",
+            5
+          ],
+          [
+            "brown",
+            5
+          ],
+          [
+            "competition",
+            3
+          ]
+        ]
+      },
+      {
+        "id": 9,
+        "images": 24,
+        "examples": [
+          "train_00218",
+          "train_00337",
+          "train_01239"
+        ],
+        "frequent_caption_words": [
+          [
+            "screen",
+            13
+          ],
+          [
+            "television",
+            11
+          ],
+          [
+            "flat",
+            11
+          ],
+          [
+            "tv",
+            11
+          ],
+          [
+            "sitting",
+            9
+          ]
+        ]
+      },
+      {
+        "id": 10,
+        "images": 69,
+        "examples": [
+          "train_00018",
+          "train_00093",
+          "train_00487"
+        ],
+        "frequent_caption_words": [
+          [
+            "computer",
+            64
+          ],
+          [
+            "desk",
+            52
+          ],
+          [
+            "sitting",
+            21
+          ],
+          [
+            "monitor",
+            18
+          ],
+          [
+            "keyboard",
+            14
+          ]
+        ]
+      },
+      {
+        "id": 11,
+        "images": 68,
+        "examples": [
+          "train_00143",
+          "train_00638",
+          "train_00805"
+        ],
+        "frequent_caption_words": [
+          [
+            "car",
+            48
+          ],
+          [
+            "parked",
+            47
+          ],
+          [
+            "white",
+            19
+          ],
+          [
+            "front",
+            18
+          ],
+          [
+            "parking",
+            16
+          ]
+        ]
+      },
+      {
+        "id": 12,
+        "images": 19,
+        "examples": [
+          "train_00447",
+          "train_01019",
+          "train_01943"
+        ],
+        "frequent_caption_words": [
+          [
+            "sailboat",
+            14
+          ],
+          [
+            "water",
+            12
+          ],
+          [
+            "sailing",
+            10
+          ],
+          [
+            "sailboats",
+            4
+          ],
+          [
+            "background",
+            3
+          ]
+        ]
+      },
+      {
+        "id": 13,
+        "images": 16,
+        "examples": [
+          "train_00223",
+          "train_01627",
+          "train_02020"
+        ],
+        "frequent_caption_words": [
+          [
+            "large",
+            14
+          ],
+          [
+            "white",
+            12
+          ],
+          [
+            "cruise",
+            11
+          ],
+          [
+            "ship",
+            11
+          ],
+          [
+            "water",
+            11
+          ]
+        ]
+      },
+      {
+        "id": 14,
+        "images": 18,
+        "examples": [
+          "train_00699",
+          "train_01291",
+          "train_01520"
+        ],
+        "frequent_caption_words": [
+          [
+            "airplane",
+            13
+          ],
+          [
+            "tarmacl",
+            11
+          ],
+          [
+            "white",
+            10
+          ],
+          [
+            "parked",
+            9
+          ],
+          [
+            "red",
+            5
+          ]
+        ]
+      },
+      {
+        "id": 15,
+        "images": 15,
+        "examples": [
+          "train_00785",
+          "train_01711",
+          "train_02016"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            15
+          ],
+          [
+            "tracks",
+            12
+          ],
+          [
+            "black",
+            10
+          ],
+          [
+            "red",
+            6
+          ],
+          [
+            "coming",
+            6
+          ]
+        ]
+      },
+      {
+        "id": 16,
+        "images": 27,
+        "examples": [
+          "train_00139",
+          "train_00629",
+          "train_01110"
+        ],
+        "frequent_caption_words": [
+          [
+            "water",
+            18
+          ],
+          [
+            "sailboat",
+            12
+          ],
+          [
+            "boat",
+            8
+          ],
+          [
+            "sailing",
+            8
+          ],
+          [
+            "docked",
+            6
+          ]
+        ]
+      },
+      {
+        "id": 17,
+        "images": 35,
+        "examples": [
+          "train_00089",
+          "train_00166",
+          "train_00391"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            33
+          ],
+          [
+            "riding",
+            23
+          ],
+          [
+            "brown",
+            21
+          ],
+          [
+            "woman",
+            15
+          ],
+          [
+            "man",
+            10
+          ]
+        ]
+      },
+      {
+        "id": 18,
+        "images": 160,
+        "examples": [
+          "train_00008",
+          "train_00111",
+          "train_00152"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            158
+          ],
+          [
+            "yellow",
+            73
+          ],
+          [
+            "tracks",
+            67
+          ],
+          [
+            "down",
+            59
+          ],
+          [
+            "white",
+            44
+          ]
+        ]
+      },
+      {
+        "id": 19,
+        "images": 34,
+        "examples": [
+          "train_00370",
+          "train_00841",
+          "train_01522"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            21
+          ],
+          [
+            "riding",
+            20
+          ],
+          [
+            "brown",
+            13
+          ],
+          [
+            "horses",
+            11
+          ],
+          [
+            "people",
+            8
+          ]
+        ]
+      },
+      {
+        "id": 20,
+        "images": 97,
+        "examples": [
+          "train_00116",
+          "train_00131",
+          "train_00258"
+        ],
+        "frequent_caption_words": [
+          [
+            "car",
+            88
+          ],
+          [
+            "parked",
+            78
+          ],
+          [
+            "parking",
+            30
+          ],
+          [
+            "lot",
+            29
+          ],
+          [
+            "blue",
+            21
+          ]
+        ]
+      },
+      {
+        "id": 21,
+        "images": 57,
+        "examples": [
+          "train_00110",
+          "train_00432",
+          "train_00700"
+        ],
+        "frequent_caption_words": [
+          [
+            "street",
+            38
+          ],
+          [
+            "people",
+            23
+          ],
+          [
+            "down",
+            18
+          ],
+          [
+            "city",
+            14
+          ],
+          [
+            "group",
+            11
+          ]
+        ]
+      },
+      {
+        "id": 22,
+        "images": 108,
+        "examples": [
+          "train_00011",
+          "train_00043",
+          "train_00052"
+        ],
+        "frequent_caption_words": [
+          [
+            "white",
+            73
+          ],
+          [
+            "runway",
+            64
+          ],
+          [
+            "airplane",
+            52
+          ],
+          [
+            "plane",
+            49
+          ],
+          [
+            "landing",
+            43
+          ]
+        ]
+      },
+      {
+        "id": 23,
+        "images": 28,
+        "examples": [
+          "train_00021",
+          "train_00233",
+          "train_00744"
+        ],
+        "frequent_caption_words": [
+          [
+            "screen",
+            15
+          ],
+          [
+            "sitting",
+            12
+          ],
+          [
+            "tv",
+            11
+          ],
+          [
+            "computer",
+            10
+          ],
+          [
+            "television",
+            8
+          ]
+        ]
+      },
+      {
+        "id": 24,
+        "images": 43,
+        "examples": [
+          "train_00308",
+          "train_00366",
+          "train_00452"
+        ],
+        "frequent_caption_words": [
+          [
+            "motorcycle",
+            27
+          ],
+          [
+            "motorcyclist",
+            21
+          ],
+          [
+            "red",
+            19
+          ],
+          [
+            "riding",
+            18
+          ],
+          [
+            "track",
+            15
+          ]
+        ]
+      },
+      {
+        "id": 25,
+        "images": 50,
+        "examples": [
+          "train_00056",
+          "train_00579",
+          "train_01271"
+        ],
+        "frequent_caption_words": [
+          [
+            "bus",
+            39
+          ],
+          [
+            "street",
+            29
+          ],
+          [
+            "white",
+            25
+          ],
+          [
+            "driving",
+            25
+          ],
+          [
+            "down",
+            24
+          ]
+        ]
+      },
+      {
+        "id": 26,
+        "images": 14,
+        "examples": [
+          "train_00645",
+          "train_01251",
+          "train_01387"
+        ],
+        "frequent_caption_words": [
+          [
+            "riding",
+            7
+          ],
+          [
+            "bike",
+            6
+          ],
+          [
+            "man",
+            5
+          ],
+          [
+            "bicyclists",
+            4
+          ],
+          [
+            "racing",
+            4
+          ]
+        ]
+      },
+      {
+        "id": 27,
+        "images": 59,
+        "examples": [
+          "train_00395",
+          "train_00599",
+          "train_00670"
+        ],
+        "frequent_caption_words": [
+          [
+            "bicycle",
+            48
+          ],
+          [
+            "against",
+            30
+          ],
+          [
+            "leans",
+            22
+          ],
+          [
+            "wall",
+            21
+          ],
+          [
+            "parked",
+            20
+          ]
+        ]
+      },
+      {
+        "id": 28,
+        "images": 64,
+        "examples": [
+          "train_00281",
+          "train_00463",
+          "train_00553"
+        ],
+        "frequent_caption_words": [
+          [
+            "motorcycle",
+            43
+          ],
+          [
+            "parked",
+            37
+          ],
+          [
+            "black",
+            15
+          ],
+          [
+            "man",
+            15
+          ],
+          [
+            "red",
+            14
+          ]
+        ]
+      },
+      {
+        "id": 29,
+        "images": 65,
+        "examples": [
+          "train_00244",
+          "train_00429",
+          "train_00692"
+        ],
+        "frequent_caption_words": [
+          [
+            "flying",
+            54
+          ],
+          [
+            "sky",
+            49
+          ],
+          [
+            "through",
+            40
+          ],
+          [
+            "blue",
+            37
+          ],
+          [
+            "airplane",
+            25
+          ]
+        ]
+      },
+      {
+        "id": 30,
+        "images": 39,
+        "examples": [
+          "train_00147",
+          "train_00192",
+          "train_00246"
+        ],
+        "frequent_caption_words": [
+          [
+            "bike",
+            22
+          ],
+          [
+            "riding",
+            19
+          ],
+          [
+            "man",
+            16
+          ],
+          [
+            "woods",
+            11
+          ],
+          [
+            "through",
+            10
+          ]
+        ]
+      },
+      {
+        "id": 31,
+        "images": 18,
+        "examples": [
+          "train_01089",
+          "train_01131",
+          "train_01545"
+        ],
+        "frequent_caption_words": [
+          [
+            "baby",
+            15
+          ],
+          [
+            "holding",
+            10
+          ],
+          [
+            "man",
+            10
+          ],
+          [
+            "woman",
+            6
+          ],
+          [
+            "arms",
+            5
+          ]
+        ]
+      },
+      {
+        "id": 32,
+        "images": 14,
+        "examples": [
+          "train_00721",
+          "train_01713",
+          "train_01864"
+        ],
+        "frequent_caption_words": [
+          [
+            "man",
+            8
+          ],
+          [
+            "riding",
+            8
+          ],
+          [
+            "dirt",
+            5
+          ],
+          [
+            "hill",
+            5
+          ],
+          [
+            "bike",
+            4
+          ]
+        ]
+      },
+      {
+        "id": 33,
+        "images": 182,
+        "examples": [
+          "train_00061",
+          "train_00072",
+          "train_00207"
+        ],
+        "frequent_caption_words": [
+          [
+            "room",
+            110
+          ],
+          [
+            "table",
+            77
+          ],
+          [
+            "living",
+            55
+          ],
+          [
+            "chair",
+            42
+          ],
+          [
+            "chairs",
+            42
+          ]
+        ]
+      },
+      {
+        "id": 34,
+        "images": 20,
+        "examples": [
+          "train_00268",
+          "train_01506",
+          "train_01962"
+        ],
+        "frequent_caption_words": [
+          [
+            "riding",
+            15
+          ],
+          [
+            "road",
+            13
+          ],
+          [
+            "bicyclists",
+            10
+          ],
+          [
+            "down",
+            9
+          ],
+          [
+            "rural",
+            7
+          ]
+        ]
+      },
+      {
+        "id": 35,
+        "images": 55,
+        "examples": [
+          "train_00335",
+          "train_00450",
+          "train_00637"
+        ],
+        "frequent_caption_words": [
+          [
+            "cat",
+            50
+          ],
+          [
+            "laying",
+            26
+          ],
+          [
+            "white",
+            24
+          ],
+          [
+            "brown",
+            9
+          ],
+          [
+            "grey",
+            9
+          ]
+        ]
+      },
+      {
+        "id": 36,
+        "images": 54,
+        "examples": [
+          "train_00248",
+          "train_00252",
+          "train_00270"
+        ],
+        "frequent_caption_words": [
+          [
+            "riding",
+            33
+          ],
+          [
+            "man",
+            21
+          ],
+          [
+            "bicycle",
+            18
+          ],
+          [
+            "bicyclists",
+            13
+          ],
+          [
+            "bike",
+            12
+          ]
+        ]
+      },
+      {
+        "id": 37,
+        "images": 47,
+        "examples": [
+          "train_00112",
+          "train_00159",
+          "train_00314"
+        ],
+        "frequent_caption_words": [
+          [
+            "brown",
+            41
+          ],
+          [
+            "horse",
+            40
+          ],
+          [
+            "standing",
+            20
+          ],
+          [
+            "white",
+            17
+          ],
+          [
+            "field",
+            13
+          ]
+        ]
+      },
+      {
+        "id": 38,
+        "images": 53,
+        "examples": [
+          "train_00195",
+          "train_00256",
+          "train_00407"
+        ],
+        "frequent_caption_words": [
+          [
+            "man",
+            22
+          ],
+          [
+            "woman",
+            21
+          ],
+          [
+            "picture",
+            16
+          ],
+          [
+            "two",
+            15
+          ],
+          [
+            "women",
+            15
+          ]
+        ]
+      },
+      {
+        "id": 39,
+        "images": 20,
+        "examples": [
+          "train_00176",
+          "train_00383",
+          "train_00717"
+        ],
+        "frequent_caption_words": [
+          [
+            "car",
+            20
+          ],
+          [
+            "driving",
+            18
+          ],
+          [
+            "track",
+            18
+          ],
+          [
+            "race",
+            15
+          ],
+          [
+            "white",
+            6
+          ]
+        ]
+      },
+      {
+        "id": 40,
+        "images": 14,
+        "examples": [
+          "train_00031",
+          "train_02420",
+          "train_03834"
+        ],
+        "frequent_caption_words": [
+          [
+            "bicycle",
+            10
+          ],
+          [
+            "against",
+            7
+          ],
+          [
+            "parked",
+            6
+          ],
+          [
+            "leans",
+            5
+          ],
+          [
+            "bike",
+            4
+          ]
+        ]
+      },
+      {
+        "id": 41,
+        "images": 31,
+        "examples": [
+          "train_00028",
+          "train_00079",
+          "train_00312"
+        ],
+        "frequent_caption_words": [
+          [
+            "down",
+            19
+          ],
+          [
+            "street",
+            16
+          ],
+          [
+            "man",
+            13
+          ],
+          [
+            "walking",
+            7
+          ],
+          [
+            "woman",
+            7
+          ]
+        ]
+      },
+      {
+        "id": 42,
+        "images": 49,
+        "examples": [
+          "train_00608",
+          "train_00761",
+          "train_00986"
+        ],
+        "frequent_caption_words": [
+          [
+            "parked",
+            24
+          ],
+          [
+            "plane",
+            24
+          ],
+          [
+            "tarmacl",
+            22
+          ],
+          [
+            "runway",
+            14
+          ],
+          [
+            "small",
+            12
+          ]
+        ]
+      },
+      {
+        "id": 43,
+        "images": 40,
+        "examples": [
+          "train_00119",
+          "train_00424",
+          "train_00733"
+        ],
+        "frequent_caption_words": [
+          [
+            "sheep",
+            36
+          ],
+          [
+            "field",
+            26
+          ],
+          [
+            "standing",
+            17
+          ],
+          [
+            "grassy",
+            12
+          ],
+          [
+            "two",
+            9
+          ]
+        ]
+      },
+      {
+        "id": 44,
+        "images": 185,
+        "examples": [
+          "train_00009",
+          "train_00019",
+          "train_00092"
+        ],
+        "frequent_caption_words": [
+          [
+            "sitting",
+            98
+          ],
+          [
+            "man",
+            72
+          ],
+          [
+            "woman",
+            72
+          ],
+          [
+            "couch",
+            42
+          ],
+          [
+            "shirt",
+            38
+          ]
+        ]
+      },
+      {
+        "id": 45,
+        "images": 83,
+        "examples": [
+          "train_00475",
+          "train_00915",
+          "train_01086"
+        ],
+        "frequent_caption_words": [
+          [
+            "table",
+            57
+          ],
+          [
+            "sitting",
+            45
+          ],
+          [
+            "man",
+            34
+          ],
+          [
+            "woman",
+            25
+          ],
+          [
+            "group",
+            25
+          ]
+        ]
+      },
+      {
+        "id": 46,
+        "images": 28,
+        "examples": [
+          "train_00184",
+          "train_00329",
+          "train_00440"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            28
+          ],
+          [
+            "black",
+            20
+          ],
+          [
+            "engine",
+            15
+          ],
+          [
+            "tracks",
+            9
+          ],
+          [
+            "track",
+            9
+          ]
+        ]
+      },
+      {
+        "id": 47,
+        "images": 44,
+        "examples": [
+          "train_00940",
+          "train_01409",
+          "train_01601"
+        ],
+        "frequent_caption_words": [
+          [
+            "man",
+            27
+          ],
+          [
+            "playing",
+            25
+          ],
+          [
+            "plays",
+            17
+          ],
+          [
+            "guitar",
+            16
+          ],
+          [
+            "shirt",
+            13
+          ]
+        ]
+      },
+      {
+        "id": 48,
+        "images": 13,
+        "examples": [
+          "train_00388",
+          "train_00705",
+          "train_00735"
+        ],
+        "frequent_caption_words": [
+          [
+            "white",
+            13
+          ],
+          [
+            "dog",
+            12
+          ],
+          [
+            "brown",
+            11
+          ],
+          [
+            "sitting",
+            4
+          ],
+          [
+            "laying",
+            3
+          ]
+        ]
+      },
+      {
+        "id": 49,
+        "images": 21,
+        "examples": [
+          "train_00265",
+          "train_01329",
+          "train_02463"
+        ],
+        "frequent_caption_words": [
+          [
+            "table",
+            20
+          ],
+          [
+            "room",
+            18
+          ],
+          [
+            "chairs",
+            17
+          ],
+          [
+            "dining",
+            13
+          ],
+          [
+            "four",
+            5
+          ]
+        ]
+      },
+      {
+        "id": 50,
+        "images": 17,
+        "examples": [
+          "train_00525",
+          "train_00636",
+          "train_00930"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            18
+          ],
+          [
+            "red",
+            8
+          ],
+          [
+            "white",
+            8
+          ],
+          [
+            "coming",
+            7
+          ],
+          [
+            "down",
+            7
+          ]
+        ]
+      },
+      {
+        "id": 51,
+        "images": 41,
+        "examples": [
+          "train_00341",
+          "train_00591",
+          "train_01137"
+        ],
+        "frequent_caption_words": [
+          [
+            "computer",
+            28
+          ],
+          [
+            "desk",
+            28
+          ],
+          [
+            "front",
+            10
+          ],
+          [
+            "room",
+            10
+          ],
+          [
+            "man",
+            9
+          ]
+        ]
+      },
+      {
+        "id": 52,
+        "images": 15,
+        "examples": [
+          "train_00225",
+          "train_01501",
+          "train_01661"
+        ],
+        "frequent_caption_words": [
+          [
+            "blue",
+            13
+          ],
+          [
+            "sky",
+            12
+          ],
+          [
+            "bird",
+            11
+          ],
+          [
+            "flying",
+            10
+          ],
+          [
+            "through",
+            7
+          ]
+        ]
+      },
+      {
+        "id": 53,
+        "images": 76,
+        "examples": [
+          "train_00040",
+          "train_00274",
+          "train_00508"
+        ],
+        "frequent_caption_words": [
+          [
+            "group",
+            30
+          ],
+          [
+            "picture",
+            29
+          ],
+          [
+            "people",
+            28
+          ],
+          [
+            "woman",
+            26
+          ],
+          [
+            "sitting",
+            24
+          ]
+        ]
+      },
+      {
+        "id": 54,
+        "images": 37,
+        "examples": [
+          "train_00015",
+          "train_01184",
+          "train_02182"
+        ],
+        "frequent_caption_words": [
+          [
+            "computer",
+            31
+          ],
+          [
+            "man",
+            20
+          ],
+          [
+            "sitting",
+            20
+          ],
+          [
+            "front",
+            13
+          ],
+          [
+            "laptop",
+            9
+          ]
+        ]
+      },
+      {
+        "id": 55,
+        "images": 18,
+        "examples": [
+          "train_00832",
+          "train_01107",
+          "train_01695"
+        ],
+        "frequent_caption_words": [
+          [
+            "snowy",
+            11
+          ],
+          [
+            "down",
+            9
+          ],
+          [
+            "snow",
+            6
+          ],
+          [
+            "hill",
+            6
+          ],
+          [
+            "man",
+            5
+          ]
+        ]
+      },
+      {
+        "id": 56,
+        "images": 62,
+        "examples": [
+          "train_00073",
+          "train_00076",
+          "train_00082"
+        ],
+        "frequent_caption_words": [
+          [
+            "running",
+            42
+          ],
+          [
+            "race",
+            33
+          ],
+          [
+            "man",
+            22
+          ],
+          [
+            "group",
+            21
+          ],
+          [
+            "shirt",
+            17
+          ]
+        ]
+      },
+      {
+        "id": 57,
+        "images": 20,
+        "examples": [
+          "train_01469",
+          "train_02350",
+          "train_02871"
+        ],
+        "frequent_caption_words": [
+          [
+            "guitar",
+            17
+          ],
+          [
+            "man",
+            15
+          ],
+          [
+            "playing",
+            10
+          ],
+          [
+            "plays",
+            6
+          ],
+          [
+            "red",
+            4
+          ]
+        ]
+      }
+    ],
+    "s2_groups": [
+      {
+        "id": 1,
+        "images": 49,
+        "examples": [
+          "train_00109",
+          "train_00437",
+          "train_00511"
+        ],
+        "frequent_caption_words": [
+          [
+            "flying",
+            39
+          ],
+          [
+            "airplane",
+            27
+          ],
+          [
+            "blue",
+            26
+          ],
+          [
+            "air",
+            25
+          ],
+          [
+            "sky",
+            22
+          ]
+        ],
+        "parent": 1
+      },
+      {
+        "id": 2,
+        "images": 10,
+        "examples": [
+          "train_00923",
+          "train_05057",
+          "train_05232"
+        ],
+        "frequent_caption_words": [
+          [
+            "closeup",
+            7
+          ],
+          [
+            "cat",
+            5
+          ],
+          [
+            "cat's",
+            5
+          ],
+          [
+            "green",
+            4
+          ],
+          [
+            "eyes",
+            3
+          ]
+        ],
+        "parent": 2
+      },
+      {
+        "id": 3,
+        "images": 117,
+        "examples": [
+          "train_00140",
+          "train_00426",
+          "train_00510"
+        ],
+        "frequent_caption_words": [
+          [
+            "bus",
+            106
+          ],
+          [
+            "driving",
+            61
+          ],
+          [
+            "street",
+            61
+          ],
+          [
+            "white",
+            60
+          ],
+          [
+            "down",
+            60
+          ]
+        ],
+        "parent": 3
+      },
+      {
+        "id": 4,
+        "images": 62,
+        "examples": [
+          "train_00925",
+          "train_00970",
+          "train_01052"
+        ],
+        "frequent_caption_words": [
+          [
+            "bus",
+            59
+          ],
+          [
+            "parked",
+            45
+          ],
+          [
+            "white",
+            27
+          ],
+          [
+            "lot",
+            21
+          ],
+          [
+            "parking",
+            20
+          ]
+        ],
+        "parent": 4
+      },
+      {
+        "id": 5,
+        "images": 57,
+        "examples": [
+          "train_00098",
+          "train_00102",
+          "train_00180"
+        ],
+        "frequent_caption_words": [
+          [
+            "room",
+            45
+          ],
+          [
+            "living",
+            37
+          ],
+          [
+            "couch",
+            36
+          ],
+          [
+            "table",
+            19
+          ],
+          [
+            "coffee",
+            14
+          ]
+        ],
+        "parent": 5
+      },
+      {
+        "id": 6,
+        "images": 100,
+        "examples": [
+          "train_00356",
+          "train_00416",
+          "train_00443"
+        ],
+        "frequent_caption_words": [
+          [
+            "motorcycle",
+            39
+          ],
+          [
+            "riding",
+            34
+          ],
+          [
+            "parked",
+            33
+          ],
+          [
+            "man",
+            25
+          ],
+          [
+            "red",
+            21
+          ]
+        ],
+        "parent": 6
+      },
+      {
+        "id": 7,
+        "images": 116,
+        "examples": [
+          "train_00136",
+          "train_00160",
+          "train_00211"
+        ],
+        "frequent_caption_words": [
+          [
+            "cat",
+            89
+          ],
+          [
+            "grey",
+            41
+          ],
+          [
+            "eyes",
+            37
+          ],
+          [
+            "laying",
+            37
+          ],
+          [
+            "white",
+            36
+          ]
+        ],
+        "parent": 7
+      },
+      {
+        "id": 8,
+        "images": 16,
+        "examples": [
+          "train_01075",
+          "train_01097",
+          "train_01209"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            16
+          ],
+          [
+            "riding",
+            11
+          ],
+          [
+            "woman",
+            5
+          ],
+          [
+            "brown",
+            5
+          ],
+          [
+            "competition",
+            3
+          ]
+        ],
+        "parent": 8
+      },
+      {
+        "id": 9,
+        "images": 23,
+        "examples": [
+          "train_00218",
+          "train_00337",
+          "train_01239"
+        ],
+        "frequent_caption_words": [
+          [
+            "screen",
+            13
+          ],
+          [
+            "flat",
+            11
+          ],
+          [
+            "tv",
+            11
+          ],
+          [
+            "television",
+            10
+          ],
+          [
+            "sitting",
+            9
+          ]
+        ],
+        "parent": 9
+      },
+      {
+        "id": 10,
+        "images": 69,
+        "examples": [
+          "train_00018",
+          "train_00093",
+          "train_00487"
+        ],
+        "frequent_caption_words": [
+          [
+            "computer",
+            64
+          ],
+          [
+            "desk",
+            52
+          ],
+          [
+            "sitting",
+            21
+          ],
+          [
+            "monitor",
+            18
+          ],
+          [
+            "keyboard",
+            14
+          ]
+        ],
+        "parent": 10
+      },
+      {
+        "id": 11,
+        "images": 67,
+        "examples": [
+          "train_00143",
+          "train_00638",
+          "train_00805"
+        ],
+        "frequent_caption_words": [
+          [
+            "car",
+            47
+          ],
+          [
+            "parked",
+            47
+          ],
+          [
+            "front",
+            18
+          ],
+          [
+            "white",
+            18
+          ],
+          [
+            "parking",
+            16
+          ]
+        ],
+        "parent": 11
+      },
+      {
+        "id": 12,
+        "images": 16,
+        "examples": [
+          "train_00447",
+          "train_01019",
+          "train_02001"
+        ],
+        "frequent_caption_words": [
+          [
+            "sailboat",
+            11
+          ],
+          [
+            "sailing",
+            9
+          ],
+          [
+            "water",
+            9
+          ],
+          [
+            "sailboats",
+            4
+          ],
+          [
+            "background",
+            3
+          ]
+        ],
+        "parent": 12
+      },
+      {
+        "id": 13,
+        "images": 15,
+        "examples": [
+          "train_00223",
+          "train_01627",
+          "train_02020"
+        ],
+        "frequent_caption_words": [
+          [
+            "large",
+            14
+          ],
+          [
+            "white",
+            11
+          ],
+          [
+            "cruise",
+            11
+          ],
+          [
+            "ship",
+            11
+          ],
+          [
+            "water",
+            10
+          ]
+        ],
+        "parent": 13
+      },
+      {
+        "id": 14,
+        "images": 18,
+        "examples": [
+          "train_00699",
+          "train_01291",
+          "train_01520"
+        ],
+        "frequent_caption_words": [
+          [
+            "airplane",
+            13
+          ],
+          [
+            "tarmacl",
+            11
+          ],
+          [
+            "white",
+            10
+          ],
+          [
+            "parked",
+            9
+          ],
+          [
+            "red",
+            5
+          ]
+        ],
+        "parent": 14
+      },
+      {
+        "id": 15,
+        "images": 14,
+        "examples": [
+          "train_00785",
+          "train_01711",
+          "train_02016"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            14
+          ],
+          [
+            "tracks",
+            12
+          ],
+          [
+            "black",
+            10
+          ],
+          [
+            "red",
+            6
+          ],
+          [
+            "sits",
+            5
+          ]
+        ],
+        "parent": 15
+      },
+      {
+        "id": 16,
+        "images": 15,
+        "examples": [
+          "train_00139",
+          "train_00629",
+          "train_01110"
+        ],
+        "frequent_caption_words": [
+          [
+            "water",
+            9
+          ],
+          [
+            "sailboat",
+            8
+          ],
+          [
+            "boat",
+            6
+          ],
+          [
+            "docked",
+            4
+          ],
+          [
+            "harbor",
+            3
+          ]
+        ],
+        "parent": 16
+      },
+      {
+        "id": 17,
+        "images": 4,
+        "examples": [
+          "train_02567",
+          "train_02754",
+          "train_04173"
+        ],
+        "frequent_caption_words": [
+          [
+            "water",
+            4
+          ],
+          [
+            "sailing",
+            3
+          ],
+          [
+            "sailboat",
+            2
+          ],
+          [
+            "tall",
+            2
+          ],
+          [
+            "ship",
+            2
+          ]
+        ],
+        "parent": 16
+      },
+      {
+        "id": 18,
+        "images": 35,
+        "examples": [
+          "train_00089",
+          "train_00166",
+          "train_00391"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            33
+          ],
+          [
+            "riding",
+            23
+          ],
+          [
+            "brown",
+            21
+          ],
+          [
+            "woman",
+            15
+          ],
+          [
+            "man",
+            10
+          ]
+        ],
+        "parent": 17
+      },
+      {
+        "id": 19,
+        "images": 159,
+        "examples": [
+          "train_00008",
+          "train_00111",
+          "train_00152"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            157
+          ],
+          [
+            "yellow",
+            72
+          ],
+          [
+            "tracks",
+            67
+          ],
+          [
+            "down",
+            58
+          ],
+          [
+            "white",
+            44
+          ]
+        ],
+        "parent": 18
+      },
+      {
+        "id": 20,
+        "images": 34,
+        "examples": [
+          "train_00370",
+          "train_00841",
+          "train_01522"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            21
+          ],
+          [
+            "riding",
+            20
+          ],
+          [
+            "brown",
+            13
+          ],
+          [
+            "horses",
+            11
+          ],
+          [
+            "people",
+            8
+          ]
+        ],
+        "parent": 19
+      },
+      {
+        "id": 21,
+        "images": 97,
+        "examples": [
+          "train_00116",
+          "train_00131",
+          "train_00258"
+        ],
+        "frequent_caption_words": [
+          [
+            "car",
+            88
+          ],
+          [
+            "parked",
+            78
+          ],
+          [
+            "parking",
+            30
+          ],
+          [
+            "lot",
+            29
+          ],
+          [
+            "blue",
+            21
+          ]
+        ],
+        "parent": 20
+      },
+      {
+        "id": 22,
+        "images": 50,
+        "examples": [
+          "train_00110",
+          "train_00700",
+          "train_00748"
+        ],
+        "frequent_caption_words": [
+          [
+            "street",
+            33
+          ],
+          [
+            "people",
+            22
+          ],
+          [
+            "down",
+            16
+          ],
+          [
+            "group",
+            11
+          ],
+          [
+            "walking",
+            11
+          ]
+        ],
+        "parent": 21
+      },
+      {
+        "id": 23,
+        "images": 7,
+        "examples": [
+          "train_00678",
+          "train_00759",
+          "train_00958"
+        ],
+        "frequent_caption_words": [
+          [
+            "white",
+            7
+          ],
+          [
+            "landing",
+            7
+          ],
+          [
+            "runway",
+            7
+          ],
+          [
+            "plane",
+            4
+          ],
+          [
+            "airplane",
+            3
+          ]
+        ],
+        "parent": 22
+      },
+      {
+        "id": 24,
+        "images": 101,
+        "examples": [
+          "train_00011",
+          "train_00043",
+          "train_00052"
+        ],
+        "frequent_caption_words": [
+          [
+            "white",
+            66
+          ],
+          [
+            "runway",
+            57
+          ],
+          [
+            "airplane",
+            49
+          ],
+          [
+            "plane",
+            45
+          ],
+          [
+            "landing",
+            36
+          ]
+        ],
+        "parent": 22
+      },
+      {
+        "id": 25,
+        "images": 26,
+        "examples": [
+          "train_00021",
+          "train_00233",
+          "train_00744"
+        ],
+        "frequent_caption_words": [
+          [
+            "screen",
+            15
+          ],
+          [
+            "sitting",
+            12
+          ],
+          [
+            "tv",
+            11
+          ],
+          [
+            "computer",
+            8
+          ],
+          [
+            "television",
+            8
+          ]
+        ],
+        "parent": 23
+      },
+      {
+        "id": 26,
+        "images": 42,
+        "examples": [
+          "train_00308",
+          "train_00366",
+          "train_00452"
+        ],
+        "frequent_caption_words": [
+          [
+            "motorcycle",
+            27
+          ],
+          [
+            "motorcyclist",
+            21
+          ],
+          [
+            "red",
+            19
+          ],
+          [
+            "riding",
+            18
+          ],
+          [
+            "track",
+            15
+          ]
+        ],
+        "parent": 24
+      },
+      {
+        "id": 27,
+        "images": 49,
+        "examples": [
+          "train_00056",
+          "train_00579",
+          "train_01271"
+        ],
+        "frequent_caption_words": [
+          [
+            "bus",
+            38
+          ],
+          [
+            "street",
+            28
+          ],
+          [
+            "white",
+            24
+          ],
+          [
+            "driving",
+            24
+          ],
+          [
+            "down",
+            23
+          ]
+        ],
+        "parent": 25
+      },
+      {
+        "id": 28,
+        "images": 43,
+        "examples": [
+          "train_00395",
+          "train_00599",
+          "train_00670"
+        ],
+        "frequent_caption_words": [
+          [
+            "bicycle",
+            36
+          ],
+          [
+            "against",
+            19
+          ],
+          [
+            "leans",
+            16
+          ],
+          [
+            "parked",
+            16
+          ],
+          [
+            "wall",
+            12
+          ]
+        ],
+        "parent": 27
+      },
+      {
+        "id": 29,
+        "images": 16,
+        "examples": [
+          "train_00695",
+          "train_00943",
+          "train_01536"
+        ],
+        "frequent_caption_words": [
+          [
+            "bicycle",
+            12
+          ],
+          [
+            "against",
+            11
+          ],
+          [
+            "wall",
+            9
+          ],
+          [
+            "white",
+            8
+          ],
+          [
+            "leans",
+            6
+          ]
+        ],
+        "parent": 27
+      },
+      {
+        "id": 30,
+        "images": 64,
+        "examples": [
+          "train_00281",
+          "train_00463",
+          "train_00553"
+        ],
+        "frequent_caption_words": [
+          [
+            "motorcycle",
+            43
+          ],
+          [
+            "parked",
+            37
+          ],
+          [
+            "black",
+            15
+          ],
+          [
+            "man",
+            15
+          ],
+          [
+            "red",
+            14
+          ]
+        ],
+        "parent": 28
+      },
+      {
+        "id": 31,
+        "images": 47,
+        "examples": [
+          "train_00244",
+          "train_00692",
+          "train_01079"
+        ],
+        "frequent_caption_words": [
+          [
+            "flying",
+            38
+          ],
+          [
+            "sky",
+            33
+          ],
+          [
+            "through",
+            28
+          ],
+          [
+            "blue",
+            27
+          ],
+          [
+            "airplane",
+            20
+          ]
+        ],
+        "parent": 29
+      },
+      {
+        "id": 32,
+        "images": 13,
+        "examples": [
+          "train_01104",
+          "train_01519",
+          "train_03194"
+        ],
+        "frequent_caption_words": [
+          [
+            "flying",
+            12
+          ],
+          [
+            "sky",
+            11
+          ],
+          [
+            "through",
+            10
+          ],
+          [
+            "blue",
+            7
+          ],
+          [
+            "plane",
+            5
+          ]
+        ],
+        "parent": 29
+      },
+      {
+        "id": 33,
+        "images": 39,
+        "examples": [
+          "train_00147",
+          "train_00192",
+          "train_00246"
+        ],
+        "frequent_caption_words": [
+          [
+            "bike",
+            22
+          ],
+          [
+            "riding",
+            19
+          ],
+          [
+            "man",
+            16
+          ],
+          [
+            "woods",
+            11
+          ],
+          [
+            "through",
+            10
+          ]
+        ],
+        "parent": 30
+      },
+      {
+        "id": 34,
+        "images": 14,
+        "examples": [
+          "train_00721",
+          "train_01713",
+          "train_01864"
+        ],
+        "frequent_caption_words": [
+          [
+            "man",
+            8
+          ],
+          [
+            "riding",
+            8
+          ],
+          [
+            "dirt",
+            5
+          ],
+          [
+            "hill",
+            5
+          ],
+          [
+            "bike",
+            4
+          ]
+        ],
+        "parent": 32
+      },
+      {
+        "id": 35,
+        "images": 165,
+        "examples": [
+          "train_00061",
+          "train_00072",
+          "train_00207"
+        ],
+        "frequent_caption_words": [
+          [
+            "room",
+            103
+          ],
+          [
+            "table",
+            69
+          ],
+          [
+            "living",
+            53
+          ],
+          [
+            "couch",
+            38
+          ],
+          [
+            "chair",
+            38
+          ]
+        ],
+        "parent": 33
+      },
+      {
+        "id": 36,
+        "images": 9,
+        "examples": [
+          "train_00291",
+          "train_00804",
+          "train_01293"
+        ],
+        "frequent_caption_words": [
+          [
+            "chair",
+            4
+          ],
+          [
+            "room",
+            4
+          ],
+          [
+            "table",
+            4
+          ],
+          [
+            "desk",
+            3
+          ],
+          [
+            "it",
+            2
+          ]
+        ],
+        "parent": 33
+      },
+      {
+        "id": 37,
+        "images": 20,
+        "examples": [
+          "train_00268",
+          "train_01506",
+          "train_01962"
+        ],
+        "frequent_caption_words": [
+          [
+            "riding",
+            15
+          ],
+          [
+            "road",
+            13
+          ],
+          [
+            "bicyclists",
+            10
+          ],
+          [
+            "down",
+            9
+          ],
+          [
+            "rural",
+            7
+          ]
+        ],
+        "parent": 34
+      },
+      {
+        "id": 38,
+        "images": 55,
+        "examples": [
+          "train_00335",
+          "train_00450",
+          "train_00637"
+        ],
+        "frequent_caption_words": [
+          [
+            "cat",
+            50
+          ],
+          [
+            "laying",
+            26
+          ],
+          [
+            "white",
+            24
+          ],
+          [
+            "brown",
+            9
+          ],
+          [
+            "grey",
+            9
+          ]
+        ],
+        "parent": 35
+      },
+      {
+        "id": 39,
+        "images": 54,
+        "examples": [
+          "train_00248",
+          "train_00252",
+          "train_00270"
+        ],
+        "frequent_caption_words": [
+          [
+            "riding",
+            33
+          ],
+          [
+            "man",
+            21
+          ],
+          [
+            "bicycle",
+            18
+          ],
+          [
+            "bicyclists",
+            13
+          ],
+          [
+            "bike",
+            12
+          ]
+        ],
+        "parent": 36
+      },
+      {
+        "id": 40,
+        "images": 6,
+        "examples": [
+          "train_00159",
+          "train_00807",
+          "train_01072"
+        ],
+        "frequent_caption_words": [
+          [
+            "horse",
+            5
+          ],
+          [
+            "brown",
+            4
+          ],
+          [
+            "field",
+            3
+          ],
+          [
+            "graze",
+            2
+          ],
+          [
+            "horses",
+            2
+          ]
+        ],
+        "parent": 37
+      },
+      {
+        "id": 41,
+        "images": 40,
+        "examples": [
+          "train_00112",
+          "train_00314",
+          "train_00563"
+        ],
+        "frequent_caption_words": [
+          [
+            "brown",
+            37
+          ],
+          [
+            "horse",
+            35
+          ],
+          [
+            "standing",
+            20
+          ],
+          [
+            "white",
+            16
+          ],
+          [
+            "field",
+            9
+          ]
+        ],
+        "parent": 37
+      },
+      {
+        "id": 42,
+        "images": 20,
+        "examples": [
+          "train_00176",
+          "train_00383",
+          "train_00717"
+        ],
+        "frequent_caption_words": [
+          [
+            "car",
+            20
+          ],
+          [
+            "driving",
+            18
+          ],
+          [
+            "track",
+            18
+          ],
+          [
+            "race",
+            15
+          ],
+          [
+            "white",
+            6
+          ]
+        ],
+        "parent": 39
+      },
+      {
+        "id": 43,
+        "images": 14,
+        "examples": [
+          "train_00031",
+          "train_02420",
+          "train_03834"
+        ],
+        "frequent_caption_words": [
+          [
+            "bicycle",
+            10
+          ],
+          [
+            "against",
+            7
+          ],
+          [
+            "parked",
+            6
+          ],
+          [
+            "leans",
+            5
+          ],
+          [
+            "bike",
+            4
+          ]
+        ],
+        "parent": 40
+      },
+      {
+        "id": 44,
+        "images": 25,
+        "examples": [
+          "train_00028",
+          "train_00079",
+          "train_00312"
+        ],
+        "frequent_caption_words": [
+          [
+            "down",
+            16
+          ],
+          [
+            "street",
+            13
+          ],
+          [
+            "man",
+            10
+          ],
+          [
+            "walking",
+            6
+          ],
+          [
+            "woman",
+            5
+          ]
+        ],
+        "parent": 41
+      },
+      {
+        "id": 45,
+        "images": 27,
+        "examples": [
+          "train_00761",
+          "train_01199",
+          "train_01634"
+        ],
+        "frequent_caption_words": [
+          [
+            "tarmacl",
+            14
+          ],
+          [
+            "parked",
+            10
+          ],
+          [
+            "plane",
+            10
+          ],
+          [
+            "jet",
+            9
+          ],
+          [
+            "small",
+            8
+          ]
+        ],
+        "parent": 42
+      },
+      {
+        "id": 46,
+        "images": 38,
+        "examples": [
+          "train_00119",
+          "train_00424",
+          "train_00733"
+        ],
+        "frequent_caption_words": [
+          [
+            "sheep",
+            35
+          ],
+          [
+            "field",
+            25
+          ],
+          [
+            "standing",
+            16
+          ],
+          [
+            "grassy",
+            11
+          ],
+          [
+            "two",
+            8
+          ]
+        ],
+        "parent": 43
+      },
+      {
+        "id": 47,
+        "images": 62,
+        "examples": [
+          "train_00475",
+          "train_00915",
+          "train_01086"
+        ],
+        "frequent_caption_words": [
+          [
+            "table",
+            49
+          ],
+          [
+            "sitting",
+            38
+          ],
+          [
+            "group",
+            24
+          ],
+          [
+            "people",
+            24
+          ],
+          [
+            "man",
+            22
+          ]
+        ],
+        "parent": 45
+      },
+      {
+        "id": 48,
+        "images": 28,
+        "examples": [
+          "train_00184",
+          "train_00329",
+          "train_00440"
+        ],
+        "frequent_caption_words": [
+          [
+            "train",
+            28
+          ],
+          [
+            "black",
+            20
+          ],
+          [
+            "engine",
+            15
+          ],
+          [
+            "tracks",
+            9
+          ],
+          [
+            "track",
+            9
+          ]
+        ],
+        "parent": 46
+      },
+      {
+        "id": 49,
+        "images": 11,
+        "examples": [
+          "train_03904",
+          "train_04131",
+          "train_06559"
+        ],
+        "frequent_caption_words": [
+          [
+            "man",
+            7
+          ],
+          [
+            "plays",
+            7
+          ],
+          [
+            "woman",
+            5
+          ],
+          [
+            "guitar",
+            5
+          ],
+          [
+            "playing",
+            4
+          ]
+        ],
+        "parent": 47
+      },
+      {
+        "id": 50,
+        "images": 13,
+        "examples": [
+          "train_00388",
+          "train_00705",
+          "train_00735"
+        ],
+        "frequent_caption_words": [
+          [
+            "white",
+            13
+          ],
+          [
+            "dog",
+            12
+          ],
+          [
+            "brown",
+            11
+          ],
+          [
+            "sitting",
+            4
+          ],
+          [
+            "laying",
+            3
+          ]
+        ],
+        "parent": 48
+      },
+      {
+        "id": 51,
+        "images": 21,
+        "examples": [
+          "train_00265",
+          "train_01329",
+          "train_02463"
+        ],
+        "frequent_caption_words": [
+          [
+            "table",
+            20
+          ],
+          [
+            "room",
+            18
+          ],
+          [
+            "chairs",
+            17
+          ],
+          [
+            "dining",
+            13
+          ],
+          [
+            "four",
+            5
+          ]
+        ],
+        "parent": 49
+      },
+      {
+        "id": 52,
+        "images": 30,
+        "examples": [
+          "train_00591",
+          "train_01137",
+          "train_01158"
+        ],
+        "frequent_caption_words": [
+          [
+            "desk",
+            24
+          ],
+          [
+            "computer",
+            21
+          ],
+          [
+            "man",
+            9
+          ],
+          [
+            "sitting",
+            8
+          ],
+          [
+            "front",
+            7
+          ]
+        ],
+        "parent": 51
+      },
+      {
+        "id": 53,
+        "images": 9,
+        "examples": [
+          "train_00341",
+          "train_04134",
+          "train_05040"
+        ],
+        "frequent_caption_words": [
+          [
+            "computer",
+            6
+          ],
+          [
+            "room",
+            6
+          ],
+          [
+            "television",
+            4
+          ],
+          [
+            "bookshelf",
+            4
+          ],
+          [
+            "desk",
+            3
+          ]
+        ],
+        "parent": 51
+      },
+      {
+        "id": 54,
+        "images": 6,
+        "examples": [
+          "train_01501",
+          "train_01661",
+          "train_03334"
+        ],
+        "frequent_caption_words": [
+          [
+            "blue",
+            7
+          ],
+          [
+            "sky",
+            6
+          ],
+          [
+            "flying",
+            4
+          ],
+          [
+            "through",
+            3
+          ],
+          [
+            "two",
+            2
+          ]
+        ],
+        "parent": 52
+      },
+      {
+        "id": 55,
+        "images": 75,
+        "examples": [
+          "train_00040",
+          "train_00274",
+          "train_00508"
+        ],
+        "frequent_caption_words": [
+          [
+            "group",
+            29
+          ],
+          [
+            "picture",
+            28
+          ],
+          [
+            "people",
+            28
+          ],
+          [
+            "woman",
+            26
+          ],
+          [
+            "sitting",
+            24
+          ]
+        ],
+        "parent": 53
+      },
+      {
+        "id": 56,
+        "images": 37,
+        "examples": [
+          "train_00015",
+          "train_01184",
+          "train_02182"
+        ],
+        "frequent_caption_words": [
+          [
+            "computer",
+            31
+          ],
+          [
+            "man",
+            20
+          ],
+          [
+            "sitting",
+            20
+          ],
+          [
+            "front",
+            13
+          ],
+          [
+            "laptop",
+            9
+          ]
+        ],
+        "parent": 54
+      },
+      {
+        "id": 57,
+        "images": 58,
+        "examples": [
+          "train_00073",
+          "train_00076",
+          "train_00082"
+        ],
+        "frequent_caption_words": [
+          [
+            "running",
+            41
+          ],
+          [
+            "race",
+            32
+          ],
+          [
+            "man",
+            20
+          ],
+          [
+            "group",
+            20
+          ],
+          [
+            "shirt",
+            17
+          ]
+        ],
+        "parent": 56
+      },
+      {
+        "id": 58,
+        "images": 19,
+        "examples": [
+          "train_01469",
+          "train_02871",
+          "train_03329"
+        ],
+        "frequent_caption_words": [
+          [
+            "guitar",
+            17
+          ],
+          [
+            "man",
+            15
+          ],
+          [
+            "playing",
+            9
+          ],
+          [
+            "plays",
+            6
+          ],
+          [
+            "red",
+            4
+          ]
+        ],
+        "parent": 57
+      }
+    ]
+  },
+  "validation": {
+    "images": 2500,
+    "s1_routed": 567,
+    "s2_routed": 480,
+    "s1_only": 87,
+    "global_fallback": 1933
+  }
+}

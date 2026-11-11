@@ -35,6 +35,9 @@ class Trainer:
             command.extend(["--architecture", args.architecture or "restoration"])
         if args.restoration_epochs is not None:
             command.extend(["--restoration-epochs", str(args.restoration_epochs)])
+        for flag, value in (("--s1-threshold", args.s1_threshold), ("--s2-threshold", args.s2_threshold)):
+            if value is not None:
+                command.extend([flag, str(value)])
         if resume:
             command.append("--resume")
         with self.log_path.open("ab") as log:
@@ -146,10 +149,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("AIAA2205Project"))
     parser.add_argument("--run", type=Path, help="defaults to runs/<architecture>")
-    parser.add_argument("--architecture", choices=["restoration", "spatial", "baseline"],
+    parser.add_argument("--architecture", choices=["restoration", "spatial", "baseline", "hierarchical"],
                         help="defaults to restoration for a new run")
     parser.add_argument("--epochs", type=int, default=10)
-    parser.add_argument("--restoration-epochs", type=int, help="defaults to 2 for new restoration runs")
+    parser.add_argument("--restoration-epochs", type=int, help="defaults to 2 for models with image restoration")
+    parser.add_argument("--s1-threshold", type=float, help="coarse cosine threshold for hierarchical runs (default 0.85)")
+    parser.add_argument("--s2-threshold", type=float, help="fine cosine threshold for hierarchical runs (default 0.85)")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")
     parser.add_argument("--port", type=int, default=8765)
@@ -158,6 +163,8 @@ if __name__ == "__main__":
         parser.error("epochs and batch size must be positive")
     if args.restoration_epochs is not None and args.restoration_epochs < 1:
         parser.error("restoration epochs must be positive")
+    if any(value is not None and not 0 <= value <= 1 for value in (args.s1_threshold, args.s2_threshold)):
+        parser.error("S1 and S2 cosine thresholds must be between 0 and 1")
     if args.run is None:
         args.run = Path("runs") / (args.architecture or "restoration")
     serve(args)
