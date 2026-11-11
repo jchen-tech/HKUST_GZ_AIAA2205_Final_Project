@@ -1,0 +1,59 @@
+{
+  "split": "Validation",
+  "images": 2500,
+  "metric": "course MiniLM mean cosine similarity",
+  "baseline": "v3_epoch_4",
+  "baseline_mean_cosine": 0.4796965718269348,
+  "paired_bootstrap": {
+    "resamples": 5000,
+    "seed": 2026
+  },
+  "models": [
+    {
+      "model": "appearance_retrieval",
+      "mean_cosine": 0.15870757400989532,
+      "delta_vs_v3": -0.32098900493858384,
+      "paired_bootstrap_ci95": [
+        -0.3326139240777423,
+        -0.309548318259127
+      ]
+    },
+    {
+      "model": "efficientnet_b3_retrieval",
+      "mean_cosine": 0.5491400361061096,
+      "delta_vs_v3": 0.0694434689280577,
+      "paired_bootstrap_ci95": [
+        0.060577731366234365,
+        0.07868151054021669
+      ]
+    },
+    {
+      "model": "dino_gru_epoch_4",
+      "mean_cosine": 0.6228832006454468,
+      "delta_vs_v3": 0.1431866467011161,
+      "paired_bootstrap_ci95": [
+        0.13419669304785084,
+        0.15209192889765835
+      ]
+    },
+    {
+      "model": "dino_gru_epoch_8",
+      "mean_cosine": 0.6442936062812805,
+      "delta_vs_v3": 0.16459705231124536,
+      "paired_bootstrap_ci95": [
+        0.15527820427825675,
+        0.17373787494709714
+      ]
+    },
+    {
+      "model": "dino_gru_epoch_12",
+      "mean_cosine": 0.6518554091453552,
+      "delta_vs_v3": 0.172158838658873,
+      "paired_bootstrap_ci95": [
+        0.16286195538563186,
+        0.18110635148826287
+      ]
+    }
+  ],
+  "selected": "dino_gru_epoch_12"
+}

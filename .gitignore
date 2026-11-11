@@ -1,18 +1,17 @@
-# 课程数据、训练目录和模型权重
+# Course data, training runs, and model weights
 /AIAA2205Project/
 /runs/
 *.pt
+!/results/v4/decoder.pt
 *.safetensors
 
-# Python 缓存和编译产物
+# Python caches and virtual environments
 __pycache__/
 *.py[cod]
-
-# 虚拟环境
 .venv/
 venv/
 
-# 测试和检查工具缓存
+# Test and tool caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -20,15 +19,13 @@ venv/
 .coverage.*
 htmlcov/
 
-# 构建和打包
+# Build outputs
 build/
 dist/
 *.egg-info/
 
-# Jupyter 和 macOS
+# Notebook, OS, and local environment files
 .ipynb_checkpoints/
 .DS_Store
-
-# 本地环境变量
 .env
 .env.local

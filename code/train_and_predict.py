@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from contextlib import contextmanager
-import fcntl
+import os
 import json
 from pathlib import Path
 import re
@@ -204,19 +204,50 @@ def validation_loss(model, dataset, batch_size, device, loss_fn):
 
 
 @torch.no_grad()
-def routing_summary(hierarchy, features, images, device, *, include_examples=False):
+def routing_summary(hierarchy, features, images, device, *, include_examples=False,
+                    include_assignments=False):
     s1_members, s2_members = defaultdict(list), defaultdict(list)
+    assignments = []
+    s1_scores, s2_scores = [], []
     for start, batch in enumerate(features.split(128)):
         if STOP:
             return None
-        s1, s2 = hierarchy.route(batch.to(device))
-        for index, (parent, child) in enumerate(zip(s1.cpu().tolist(), s2.cpu().tolist()), start * 128):
+        s1, s2, batch_s1_scores, batch_s2_scores = hierarchy.route_with_scores(batch.to(device))
+        parents, children = s1.cpu().tolist(), s2.cpu().tolist()
+        first_scores = batch_s1_scores.float().cpu().tolist()
+        second_scores = batch_s2_scores.float().cpu().tolist()
+        for index, (parent, child, first_score, second_score) in enumerate(
+                zip(parents, children, first_scores, second_scores), start * 128):
             s1_members[parent].append(index)
             s2_members[child].append(index)
+            if parent:
+                s1_scores.append(first_score)
+            if child:
+                s2_scores.append(second_score)
+            if include_assignments:
+                assignments.append(dict(
+                    image_id=Path(images.rows[index][0]).stem,
+                    s1=parent,
+                    s2=child,
+                    s1_cosine=round(first_score, 6),
+                    s2_cosine=round(second_score, 6) if parent else None,
+                ))
     s1_total = len(features) - len(s1_members[0])
     s2_total = len(features) - len(s2_members[0])
+
+    def score_summary(values):
+        if not values:
+            return dict(mean=None, p10=None, median=None, p90=None)
+        values = torch.tensor(values)
+        quantiles = torch.quantile(values, torch.tensor([0.1, 0.5, 0.9])).tolist()
+        return dict(mean=round(values.mean().item(), 6), p10=round(quantiles[0], 6),
+                    median=round(quantiles[1], 6), p90=round(quantiles[2], 6))
+
     summary = dict(images=len(features), s1_routed=s1_total, s2_routed=s2_total,
-                   s1_only=s1_total - s2_total, global_fallback=len(features) - s1_total)
+                   s1_only=s1_total - s2_total, global_fallback=len(features) - s1_total,
+                   s1_cosine=score_summary(s1_scores), s2_cosine=score_summary(s2_scores))
+    if include_assignments:
+        summary["assignments"] = assignments
     if include_examples:
         stopwords = set("a an the of in on is are and with to as at by from that this for its".split())
 
@@ -272,6 +303,7 @@ def train(args, report, device):
         raise ValueError("Resume requires the same training vocabulary and batch size.")
 
     state = saved["model"] if saved else None
+    model_version = saved.get("model_version", 1) if saved else (2 if architecture == "hierarchical" else 1)
     thresholds = DEFAULT_THRESHOLDS
     if architecture == "hierarchical":
         requested = (args.s1_threshold, args.s2_threshold)
@@ -281,12 +313,14 @@ def train(args, report, device):
         thresholds = tuple(old if value is None else value for value, old in zip(requested, reference))
 
     report("loading_encoder", stage="loading", tokens=saved["tokens"] if saved else 0)
-    model = build_captioner(architecture, len(vocab), pretrained=not saved, thresholds=thresholds, state=state).to(device)
+    model = build_captioner(architecture, len(vocab), pretrained=not saved, thresholds=thresholds, state=state,
+                            confidence_gating=model_version >= 2).to(device)
     if saved:
         model.load_state_dict(saved["model"])
 
     def save_resume(optimizer, stage, epoch, batch, *, tokens=0, loss_sum=0.0, loss_count=0):
-        snapshot = dict(architecture=architecture, restoration_epochs=restoration_epochs,
+        snapshot = dict(architecture=architecture, model_version=model_version,
+                        restoration_epochs=restoration_epochs,
                         model=model.state_dict(), vocab=vocab, optimizer=optimizer.state_dict(),
                         stage=stage, epoch=epoch, batch=batch, tokens=tokens,
                         batch_size=args.batch_size, loss_sum=loss_sum, loss_count=loss_count)
@@ -340,7 +374,8 @@ def train(args, report, device):
             save_resume(optimizer, "caption", 0, 0)
         if needs_fit or not routing_path.exists():
             training_routes = routing_summary(hierarchy, features, training, device, include_examples=True)
-            validation_routes = routing_summary(hierarchy, validation_features, validation, device)
+            validation_routes = routing_summary(hierarchy, validation_features, validation, device,
+                                                include_assignments=True)
             if training_routes is None or validation_routes is None or STOP:
                 return False
             summary = dict(s1_threshold=round(thresholds[0], 6), s2_threshold=round(thresholds[1], 6),
@@ -398,7 +433,8 @@ def train(args, report, device):
         checkpoint = args.run / "model" / f"epoch-{epoch + 1}.pt"
 
         def save_model(path):
-            torch.save(dict(architecture=architecture, model=model.state_dict(), vocab=vocab), path)
+            torch.save(dict(architecture=architecture, model_version=model_version,
+                            model=model.state_dict(), vocab=vocab), path)
             if path.stat().st_size >= 200_000_000:
                 raise ValueError("Checkpoint exceeds the course size limit.")
 
@@ -439,8 +475,14 @@ def exclusive_run(folder):
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / ".run.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as error:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (PermissionError, BlockingIOError) as error:
             raise SystemExit(f"Another process is using {folder}") from error
         yield
 
@@ -471,7 +513,10 @@ def run(args):
             architecture = saved.get("architecture", "baseline")
             if args.architecture and args.architecture != architecture:
                 raise ValueError(f"Checkpoint uses {architecture}, not {args.architecture}.")
-            model = build_captioner(architecture, len(saved["vocab"]), state=saved["model"]).to(device)
+            model = build_captioner(
+                architecture, len(saved["vocab"]), state=saved["model"],
+                confidence_gating=saved.get("model_version", 1) >= 2,
+            ).to(device)
             model.load_state_dict(saved["model"])
             if args.mode == "preview":
                 preview_restoration(model, Images(args.data, "Validation", architecture), args.image_id, args.run)
@@ -495,7 +540,7 @@ def main():
                         help="defaults to baseline for new CLI runs or reads the architecture from a checkpoint")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--restoration-epochs", type=int, help="defaults to 2 for models with image restoration")
-    parser.add_argument("--s1-threshold", type=float, help="coarse cosine threshold for hierarchical runs (default 0.85)")
+    parser.add_argument("--s1-threshold", type=float, help="coarse cosine threshold for hierarchical runs (default 0.75)")
     parser.add_argument("--s2-threshold", type=float, help="fine cosine threshold for hierarchical runs (default 0.85)")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")

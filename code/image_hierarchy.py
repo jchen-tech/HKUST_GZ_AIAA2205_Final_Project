@@ -7,7 +7,10 @@ from torch.nn import functional as F
 
 
 CHANNELS = 512
-DEFAULT_THRESHOLDS = (0.85, 0.85)
+# S1 should form broad visual families; S2 remains selective inside each family.
+# The previous 0.85/0.85 setting routed only 22.68% of validation images to S1
+# and produced almost one S2 child per S1 parent.
+DEFAULT_THRESHOLDS = (0.75, 0.85)
 MIN_S1_IMAGES = 8
 MIN_S2_IMAGES = 4
 
@@ -133,20 +136,28 @@ class ImageHierarchy(nn.Module):
         return True
 
     @torch.no_grad()
-    def route(self, features):
-        """Return fixed S1/S2 IDs without adapting the prototypes."""
+    def route_with_scores(self, features):
+        """Return fixed S1/S2 IDs and their best cosine scores."""
         fallback = torch.zeros(len(features), device=features.device, dtype=torch.long)
+        no_score = torch.zeros(len(features), device=features.device, dtype=self.thresholds.dtype)
         if len(self.s1) == 1:
-            return fallback, fallback
+            return fallback, fallback, no_score, no_score
 
         coarse, fine = descriptors(features)
-        scores, ids = (coarse @ self.s1[1:].T).max(dim=1)
-        parent = torch.where(scores >= self.thresholds[0], ids + 1, 0)
+        s1_scores, ids = (coarse @ self.s1[1:].T).max(dim=1)
+        parent = torch.where(s1_scores >= self.thresholds[0], ids + 1, 0)
         if len(self.s2) == 1:
-            return parent, fallback
+            return parent, fallback, s1_scores, no_score
 
         scores = fine @ self.s2[1:].T
         scores = scores.masked_fill(parent.unsqueeze(1) != self.s2_parents, float("-inf"))
-        scores, ids = scores.max(dim=1)
-        child = torch.where(scores >= self.thresholds[1], ids + 1, 0)
+        s2_scores, ids = scores.max(dim=1)
+        child = torch.where(s2_scores >= self.thresholds[1], ids + 1, 0)
+        s2_scores = torch.where(torch.isfinite(s2_scores), s2_scores, no_score)
+        return parent, child, s1_scores, s2_scores
+
+    @torch.no_grad()
+    def route(self, features):
+        """Return fixed S1/S2 IDs without adapting the prototypes."""
+        parent, child, _, _ = self.route_with_scores(features)
         return parent, child
