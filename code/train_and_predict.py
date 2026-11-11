@@ -1,6 +1,6 @@
 """Train, inspect, or run inference with an AIAA 2205 captioner."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from contextlib import contextmanager
 import fcntl
@@ -18,6 +18,7 @@ from torchvision import transforms
 from torchvision.transforms import functional as image_ops
 
 from caption_models import ARCHITECTURES, BOS, EOS, MAX_WORDS, PAD, UNK, WEIGHTS, build_captioner
+from image_hierarchy import DEFAULT_THRESHOLDS, MIN_S1_IMAGES, MIN_S2_IMAGES
 
 RAW_TRANSFORM = transforms.Compose([transforms.Resize((224, 224), antialias=True), transforms.ToTensor()])
 DEFAULT_RESTORATION_EPOCHS = 2
@@ -202,6 +203,47 @@ def validation_loss(model, dataset, batch_size, device, loss_fn):
     return total_loss / total_tokens
 
 
+@torch.no_grad()
+def routing_summary(hierarchy, features, images, device, *, include_examples=False):
+    s1_members, s2_members = defaultdict(list), defaultdict(list)
+    for start, batch in enumerate(features.split(128)):
+        if STOP:
+            return None
+        s1, s2 = hierarchy.route(batch.to(device))
+        for index, (parent, child) in enumerate(zip(s1.cpu().tolist(), s2.cpu().tolist()), start * 128):
+            s1_members[parent].append(index)
+            s2_members[child].append(index)
+    s1_total = len(features) - len(s1_members[0])
+    s2_total = len(features) - len(s2_members[0])
+    summary = dict(images=len(features), s1_routed=s1_total, s2_routed=s2_total,
+                   s1_only=s1_total - s2_total, global_fallback=len(features) - s1_total)
+    if include_examples:
+        stopwords = set("a an the of in on is are and with to as at by from that this for its".split())
+
+        def examples(groups):
+            details = []
+            for group_id, indices in sorted(groups.items()):
+                if STOP:
+                    return None
+                if group_id == 0:
+                    continue
+                words = Counter(word for index in indices for word in tokens(images.rows[index][1])
+                                if word not in stopwords)
+                details.append(dict(id=group_id, images=len(indices),
+                                    examples=[Path(images.rows[index][0]).stem for index in indices[:3]],
+                                    frequent_caption_words=words.most_common(5)))
+            return details
+
+        summary["s1_groups"] = examples(s1_members)
+        summary["s2_groups"] = examples(s2_members)
+        if STOP:
+            return None
+        parents = hierarchy.s2_parents.cpu().tolist()
+        for group in summary["s2_groups"]:
+            group["parent"] = parents[group["id"] - 1]
+    return summary
+
+
 def train(args, report, device):
     resume_path = args.run / "resume.pt"
     saved = torch.load(resume_path, map_location="cpu", weights_only=True) if args.resume else None
@@ -211,7 +253,7 @@ def train(args, report, device):
         raise ValueError(f"Run contains a {saved_architecture} checkpoint. Use its architecture or a new run path.")
     saved_restoration_epochs = saved.get("restoration_epochs", DEFAULT_RESTORATION_EPOCHS) if saved else None
     restoration_epochs = args.restoration_epochs or saved_restoration_epochs or DEFAULT_RESTORATION_EPOCHS
-    if saved and architecture == "restoration" and restoration_epochs != saved_restoration_epochs:
+    if saved and architecture in {"restoration", "hierarchical"} and restoration_epochs != saved_restoration_epochs:
         raise ValueError("Resume requires the same number of restoration epochs.")
     stage = saved.get("stage", "caption") if saved else "caption"
     if saved and stage == "caption" and saved["epoch"] + bool(saved["batch"]) > args.epochs:
@@ -229,8 +271,17 @@ def train(args, report, device):
     if saved and (saved["vocab"] != vocab or saved["batch_size"] != args.batch_size):
         raise ValueError("Resume requires the same training vocabulary and batch size.")
 
+    state = saved["model"] if saved else None
+    thresholds = DEFAULT_THRESHOLDS
+    if architecture == "hierarchical":
+        requested = (args.s1_threshold, args.s2_threshold)
+        reference = state["hierarchy.thresholds"].tolist() if saved else DEFAULT_THRESHOLDS
+        if saved and any(value is not None and abs(value - old) > 1e-7 for value, old in zip(requested, reference)):
+            raise ValueError("Resume requires the same S1 and S2 thresholds. Use a new run path to compare thresholds.")
+        thresholds = tuple(old if value is None else value for value, old in zip(requested, reference))
+
     report("loading_encoder", stage="loading", tokens=saved["tokens"] if saved else 0)
-    model = build_captioner(architecture, len(vocab), pretrained=not saved).to(device)
+    model = build_captioner(architecture, len(vocab), pretrained=not saved, thresholds=thresholds, state=state).to(device)
     if saved:
         model.load_state_dict(saved["model"])
 
@@ -273,6 +324,31 @@ def train(args, report, device):
                                            offset=len(training), total=total_images, dtype=torch.float32)
     if validation_features is None or STOP:
         return False
+
+    if architecture == "hierarchical":
+        hierarchy = model.hierarchy
+        routing_path = args.run / "routing.json"
+        needs_fit = not bool(hierarchy.fitted)
+        if needs_fit:
+            print(f"学习 S1/S2 图像分组 · 余弦阈值 {thresholds[0]:.3f} / {thresholds[1]:.3f}。", flush=True)
+
+            def cluster_progress(done, total):
+                report("extracting_features", stage="clustering", processed=done, total=total)
+
+            if not hierarchy.fit(features, lambda: STOP, cluster_progress):
+                return False
+            save_resume(optimizer, "caption", 0, 0)
+        if needs_fit or not routing_path.exists():
+            training_routes = routing_summary(hierarchy, features, training, device, include_examples=True)
+            validation_routes = routing_summary(hierarchy, validation_features, validation, device)
+            if training_routes is None or validation_routes is None or STOP:
+                return False
+            summary = dict(s1_threshold=round(thresholds[0], 6), s2_threshold=round(thresholds[1], 6),
+                           s1_min_images=MIN_S1_IMAGES, s2_min_images=MIN_S2_IMAGES,
+                           training=training_routes, validation=validation_routes)
+            atomic_write(routing_path, lambda path: path.write_text(json.dumps(summary, indent=2) + "\n"))
+            print(f"验证路由 · S1 {validation_routes['s1_routed']}/{len(validation)} · "
+                  f"S2 {validation_routes['s2_routed']}/{len(validation)} · {routing_path}", flush=True)
 
     captions = torch.tensor([encode_caption(text, lookup) for _, text in training.rows])
     validation_captions = torch.tensor([encode_caption(text, lookup) for _, text in validation.rows])
@@ -395,7 +471,7 @@ def run(args):
             architecture = saved.get("architecture", "baseline")
             if args.architecture and args.architecture != architecture:
                 raise ValueError(f"Checkpoint uses {architecture}, not {args.architecture}.")
-            model = build_captioner(architecture, len(saved["vocab"])).to(device)
+            model = build_captioner(architecture, len(saved["vocab"]), state=saved["model"]).to(device)
             model.load_state_dict(saved["model"])
             if args.mode == "preview":
                 preview_restoration(model, Images(args.data, "Validation", architecture), args.image_id, args.run)
@@ -418,7 +494,9 @@ def main():
     parser.add_argument("--architecture", choices=ARCHITECTURES,
                         help="defaults to baseline for new CLI runs or reads the architecture from a checkpoint")
     parser.add_argument("--epochs", type=int, default=10)
-    parser.add_argument("--restoration-epochs", type=int, help="defaults to 2 for new restoration runs")
+    parser.add_argument("--restoration-epochs", type=int, help="defaults to 2 for models with image restoration")
+    parser.add_argument("--s1-threshold", type=float, help="coarse cosine threshold for hierarchical runs (default 0.85)")
+    parser.add_argument("--s2-threshold", type=float, help="fine cosine threshold for hierarchical runs (default 0.85)")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")
     parser.add_argument("--resume", action="store_true")
@@ -429,6 +507,8 @@ def main():
         parser.error("epochs and batch size must be positive")
     if args.restoration_epochs is not None and args.restoration_epochs < 1:
         parser.error("restoration epochs must be positive")
+    if any(value is not None and not 0 <= value <= 1 for value in (args.s1_threshold, args.s2_threshold)):
+        parser.error("S1 and S2 cosine thresholds must be between 0 and 1")
     if args.mode != "train" and not args.checkpoint:
         parser.error("--checkpoint is required for inference and previews")
     signal.signal(signal.SIGTERM, stop_requested)

@@ -34,6 +34,28 @@ python code/train_and_predict.py preview --data AIAA2205Project \
 
 This writes `input.png` and `restored.png` into `runs/restoration-preview`.
 
+## Hierarchical experiment
+
+From the project root, start the existing dashboard in hierarchical mode:
+
+```sh
+export TORCH_HOME="$PWD/runs/torch-cache"
+.venv/bin/python code/dashboard.py --architecture hierarchical --epochs 4
+```
+
+Click **开始训练** when ready. This run writes to `runs/hierarchical`. The model fits S1 and S2 prototypes after restoration and feature extraction, then trains the caption decoder. S1 compares pooled channel means. S2 also uses pooled channel standard deviations and searches only under the selected S1. Both use a default cosine threshold of `0.85`.
+
+The run writes `routing.json` before caption training. It includes S1/S2 assignment counts on training and validation, training group sizes, example image IDs, and frequent words from the training captions. An image can fall back to S1 or to the shared decoder. The saved caption checkpoint contains the frozen prototypes and the parameters for their vocabulary scores. Standard `validation`, `test`, and `preview` commands select the architecture from the checkpoint.
+
+To compare thresholds, change one level and use a separate run directory. The original thresholds are loaded when a run resumes.
+
+```sh
+.venv/bin/python code/dashboard.py --architecture hierarchical --epochs 4 \
+  --s1-threshold 0.75 --run runs/hierarchical-s1-075
+```
+
+Compare the generated captions with the restoration model at the same caption epoch using the course validation scorer. Keep the test split for final inference with the selected checkpoint.
+
 ## Command-line workflow
 
 ```sh

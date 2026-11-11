@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIAA 2205 训练控制台</title>
+<style>
+:root {color-scheme:dark;font-family:system-ui,sans-serif;background:#11151c;color:#edf2f7}
+* {box-sizing:border-box}
+body {margin:0}
+main {max-width:1040px;margin:0 auto;padding:clamp(24px,6vw,80px) 24px}
+header {display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h1 {margin:4px 0 0;font-size:clamp(30px,5vw,48px);letter-spacing:-.045em}
+p {margin:0;color:#aebcca}
+small {color:#aebcca}
+button {padding:12px 20px;font:inherit;font-weight:650;border:1px solid transparent;border-radius:9px;background:#7de2bb;color:#11231e;cursor:pointer}
+button.stop {background:#432b34;color:#ffc2cc;border-color:#714353}
+button:disabled {opacity:.48;cursor:default}
+.panel {padding:22px;background:#1a212b;border:1px solid #303c4b;border-radius:13px}
+.progress-head {display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+h2 {font-size:16px;margin:0}
+progress {display:block;width:100%;height:10px;accent-color:#7de2bb;margin:18px 0 10px}
+.metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:12px 0}
+.metric {font-size:25px;font-weight:650;margin:9px 0 2px;font-variant-numeric:tabular-nums}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto;margin:12px 0 0;color:#bac8d6;font:13px/1.6 ui-monospace,monospace}
+#error {color:#ffc2cc;margin:10px 0}
+</style>
+<main>
+<header><div><small>AIAA 2205 · 图像描述生成</small><h1>训练控制台</h1></div><button id="toggle" disabled>连接中</button></header>
+<section class="panel">
+  <div class="progress-head"><h2>任务进度</h2><strong id="phase" aria-live="polite">连接中</strong></div>
+  <progress id="progress" value="0" max="100" aria-label="当前阶段进度"></progress>
+  <small id="progressText">—</small>
+</section>
+<div class="metrics">
+  <section class="panel"><small>运行设备</small><div class="metric" id="device">—</div><small>CUDA / Apple GPU / CPU</small></section>
+  <section class="panel"><small>GPU 指标</small><div class="metric" id="gpu">—</div><small id="gpuDetail">等待采样</small></section>
+  <section class="panel"><small>训练 Token</small><div class="metric" id="tokens">—</div><small>累计非填充目标 token</small></section>
+  <section class="panel"><small>训练损失</small><div class="metric" id="loss">—</div><small>最近一个批次</small></section>
+</div>
+<p id="error" role="alert"></p>
+<section class="panel"><h2>运行日志</h2><pre id="log">暂无日志</pre></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const labels = {idle:"待启动", starting:"启动中", loading_encoder:"加载编码器", extracting_features:"提取训练特征", training:"训练解码器", predicting:"导出验证预测", stopping:"正在安全停止", stopped:"已停止", complete:"已完成", failed:"运行失败"};
+let running = false;
+let sending = false;
+function render(state) {
+  running = state.running;
+  const percent = state.total ? Math.round(100 * state.processed / state.total) : 0;
+  $("phase").textContent = labels[state.phase] ?? "待启动";
+  $("progress").value = percent;
+  $("progressText").textContent = state.total ? `当前阶段 ${percent}% · ${state.processed} / ${state.total}${state.phase === "training" ? ` · 第 ${state.epoch} / ${state.epochs} 轮` : ""}` : "等待进度";
+  $("device").textContent = state.device ?? "—";
+  $("gpu").textContent = state.gpu_utilization == null
+    ? (state.gpu_bytes == null ? "—" : `${(state.gpu_bytes / 1048576).toFixed(0)} MiB`)
+    : `${state.gpu_utilization}%`;
+  $("gpuDetail").textContent = state.gpu_utilization != null ? "NVIDIA 设备利用率"
+    : state.gpu_bytes != null ? "PyTorch 已分配显存" : "暂无 GPU 读数";
+  $("tokens").textContent = state.tokens?.toLocaleString() ?? "—";
+  $("loss").textContent = state.loss ?? "—";
+  $("log").textContent = state.log || "暂无日志";
+  $("error").textContent = state.error ?? "";
+  $("toggle").disabled = sending || state.phase === "stopping";
+  $("toggle").classList.toggle("stop", running);
+  $("toggle").textContent = state.phase === "stopping" ? "停止中…" : running ? "停止训练" : state.can_resume ? "继续运行" : "开始训练";
+}
+async function update() {
+  if (sending) return;
+  try {
+    const response = await fetch("/status");
+    const state = await response.json();
+    if (!sending) render(state);
+  } catch {
+    $("phase").textContent = "控制台连接中断";
+    $("toggle").disabled = true;
+  }
+}
+$("toggle").addEventListener("click", async () => {
+  sending = true;
+  $("toggle").disabled = true;
+  try {
+    const response = await fetch(running ? "/stop" : "/start", {method:"POST"});
+    const state = await response.json();
+    if (!response.ok) throw new Error(state.error);
+    sending = false;
+    render(state);
+  } catch (error) {
+    $("error").textContent = error.message;
+  } finally {
+    sending = false;
+  }
+});
+update();
+setInterval(update, 1500);
+</script>
+</html>

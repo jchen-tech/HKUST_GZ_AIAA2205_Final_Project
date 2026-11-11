@@ -5,11 +5,13 @@ from torch import nn
 from torch.nn import functional as F
 from torchvision.models import ResNet18_Weights, resnet18
 
+from image_hierarchy import CHANNELS, DEFAULT_THRESHOLDS, ImageHierarchy
+
 
 PAD, BOS, EOS, UNK = range(4)
 MAX_WORDS = 30
 WEIGHTS = ResNet18_Weights.IMAGENET1K_V1
-ARCHITECTURES = ("baseline", "spatial", "restoration")
+ARCHITECTURES = ("baseline", "spatial", "restoration", "hierarchical")
 
 
 class Captioner(nn.Module):
@@ -100,16 +102,22 @@ class SpatialCaptioner(nn.Module):
         pooled = F.avg_pool2d(feature_map, kernel_size=3, stride=2, padding=1, count_include_pad=False)
         return pooled.flatten(2).transpose(1, 2)
 
-    def decode(self, words, hidden, regions, keys):
+    def word_bias(self, features):
+        return None
+
+    def decode(self, words, hidden, regions, keys, bias=None):
         states, hidden = self.decoder(self.embedding(words), hidden)
         scores = torch.bmm(self.query(states), keys) / 16  # sqrt of the region dimension
         context = torch.bmm(scores.softmax(dim=-1), regions)
-        return self.output(torch.cat((states, context), dim=-1)), hidden
+        logits = self.output(torch.cat((states, context), dim=-1))
+        if bias is not None:
+            logits = logits + bias.unsqueeze(1)
+        return logits, hidden
 
     def forward(self, features, words):
         regions = self.regions(features).relu()
         hidden = self.initial(regions.mean(dim=1)).tanh().unsqueeze(0)
-        logits, _ = self.decode(words, hidden, regions, regions.transpose(1, 2))
+        logits, _ = self.decode(words, hidden, regions, regions.transpose(1, 2), self.word_bias(features))
         return logits
 
     @torch.no_grad()
@@ -123,6 +131,9 @@ class SpatialCaptioner(nn.Module):
         hidden = self.initial(regions.mean(dim=1)).tanh().unsqueeze(0).repeat_interleave(width, dim=1)
         regions = regions.repeat_interleave(width, dim=0)
         keys = regions.transpose(1, 2)
+        bias = self.word_bias(features)
+        if bias is not None:
+            bias = bias.repeat_interleave(width, dim=0)
 
         words = torch.full((batch * width, 1), BOS, device=device)
         sequences = torch.empty((batch, width, 0), dtype=torch.long, device=device)
@@ -133,7 +144,7 @@ class SpatialCaptioner(nn.Module):
         offsets = torch.arange(batch, device=device).unsqueeze(1) * width
 
         for step in range(MAX_WORDS):
-            logits, hidden = self.decode(words, hidden, regions, keys)
+            logits, hidden = self.decode(words, hidden, regions, keys, bias)
             log_probs = logits[:, 0].log_softmax(dim=-1).view(batch, width, vocab_size)
             log_probs[..., [PAD, BOS, UNK]] = float("-inf")
             if step == 0:
@@ -159,9 +170,32 @@ class SpatialCaptioner(nn.Module):
         return sequences[:, 0].cpu().tolist()
 
 
-def build_captioner(architecture, size, pretrained=False):
+class HierarchicalCaptioner(SpatialCaptioner):
+    """Use coarse and fine prototypes to adjust the shared decoder's word scores."""
+
+    def __init__(self, size, pretrained, thresholds, state):
+        super().__init__(size, pretrained=pretrained, restore=True)
+        s1_count = len(state["hierarchy.s1"]) - 1 if state is not None else 0
+        s2_count = len(state["hierarchy.s2"]) - 1 if state is not None else 0
+        self.hierarchy = ImageHierarchy(s1_count, s2_count, thresholds)
+        self.category_bias = nn.Sequential(
+            nn.Linear(3 * CHANNELS, 64, bias=False),
+            nn.ReLU(),
+            nn.Linear(64, size, bias=False),
+        )
+        nn.init.zeros_(self.category_bias[-1].weight)
+
+    def word_bias(self, features):
+        parent, child = self.hierarchy.route(features)
+        hints = torch.cat((self.hierarchy.s1[parent], self.hierarchy.s2[child]), dim=1)
+        return self.category_bias(hints)
+
+
+def build_captioner(architecture, size, pretrained=False, *, thresholds=DEFAULT_THRESHOLDS, state=None):
     if architecture == "baseline":
         return Captioner(size, pretrained=pretrained)
     if architecture in {"spatial", "restoration"}:
         return SpatialCaptioner(size, pretrained=pretrained, restore=architecture == "restoration")
+    if architecture == "hierarchical":
+        return HierarchicalCaptioner(size, pretrained, thresholds, state)
     raise ValueError(f"Unknown model architecture: {architecture}")
