@@ -1,37 +1,39 @@
 # AIAA 2205 image captioning
 
-## V4
+## Keyword experiment
 
-从仓库根目录运行以下命令。课程 ZIP 解压后的 `AIAA2205Project/` 应包含 `Training/`、`Validation/`、`Test/`、标签 CSV 和 `Text_Embedding_Model/`。本次验证环境为 Windows、Python 3.13、PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128、transformers 4.57.6 和 RTX 5060 Laptop GPU。Windows PowerShell 下可用：
+从项目根目录在终端手动开始第五版训练。现有虚拟环境已包含依赖。首次运行会下载第四版使用的固定版本 DINOv2-Small。也可以用 `--encoder` 指向已有的本地编码器目录。
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
-.venv/Scripts/python -m pip install -r code/requirements.txt
+```sh
+.venv/bin/python code/dino_captioner.py train --keywords --epochs 12 --run runs/dino-keywords
 ```
 
-**复现现有模型**。首次组装会下载指定版本的 DINOv2-Small，程序校验编码器张量的 SHA-256 后再组装。完整模型包含编码器、解码器和词表，后续推理可以离线运行。
+脚本自动选择 CUDA、Apple MPS 或 CPU。终端显示描述损失与内容词损失，第 4、8、12 轮保存完整检查点和验证预测。可以按 Ctrl+C 结束运行，已写出的检查点可直接推理。
 
-```powershell
-.venv/Scripts/python code/dino_captioner.py assemble --checkpoint results/v4/decoder.pt --run runs/v4-shared
-.venv/Scripts/python code/dino_captioner.py validation --checkpoint runs/v4-shared/model/final_model.pt --run runs/v4-shared
-.venv/Scripts/python code/score_validation.py --data AIAA2205Project --predictions runs/v4-shared/validation_predictions.csv --baseline results/v3/validation_predictions.csv --json runs/v4-shared/validation_scores.json
-.venv/Scripts/python code/dino_captioner.py test --checkpoint runs/v4-shared/model/final_model.pt --run runs/v4-shared
+用同一第五版检查点关闭加分，生成一份验证对照。默认加分的第 12 轮预测已在训练时写入 `runs/dino-keywords/validation-12.csv`。
+
+```sh
+.venv/bin/python code/dino_captioner.py validation --data AIAA2205Project \
+  --checkpoint runs/dino-keywords/epoch-12.pt --keyword-bonus 0 --run runs/dino-keywords-off
 ```
 
-**重新训练**。每次独立实验使用新的输出目录。固定种子为 2026。脚本在第 4、8、12 轮保存完整权重及验证预测。已下载编码器的机器可以通过 `--encoder 本地目录` 指向含 `config.json` 和 `model.safetensors` 的目录。
+用第四版原始验证 CSV 做配对比较。若下载目录名称不同，将 `--baseline` 改为实际路径。
 
-```powershell
-.venv/Scripts/python code/dino_captioner.py train --epochs 12 --run runs/v4-from-scratch
+```sh
+.venv/bin/python code/score_validation.py --data AIAA2205Project --keywords \
+  --predictions runs/dino-keywords/validation-12.csv \
+  --baseline /Users/jiaxuan/Downloads/AIAA_Final_Project-main/results/v4/validation_predictions.csv \
+  --json runs/dino-keywords/scores.json
+
+.venv/bin/python code/score_validation.py --data AIAA2205Project --keywords \
+  --predictions runs/dino-keywords/validation-12.csv \
+  --baseline runs/dino-keywords-off/validation_predictions.csv \
+  --json runs/dino-keywords/keyword-ablation.json
 ```
 
-**复算对照实验**。训练命令只读训练图及对应描述来拟合检索器，验证时按相同评分脚本评价其输出。
+MiniLM 用于计算验证分数及选择检查点。内容词指标汇总每张图的精确匹配集合，检查加分是否在提高召回的同时保住精确率。测试集用于模型选定后的最终推理。
 
-```powershell
-.venv/Scripts/python code/retrieval_captioner.py --data AIAA2205Project --run runs/appearance
-.venv/Scripts/python code/visual_retrieval.py train --data AIAA2205Project --checkpoint runs/b3/model.pt
-.venv/Scripts/python code/visual_retrieval.py validation --data AIAA2205Project --checkpoint runs/b3/model.pt --output runs/b3/validation_predictions.csv
-```
+若要单独验证辅助训练的贡献，可在同一机器运行 `.venv/bin/python code/dino_captioner.py train --epochs 12 --run runs/dino-v4-control`，用同一轮次比较该对照和关闭加分的第五版。两次本地训练使用相同的图像处理、词表、批次顺序和学习率计划。
 
 ## Earlier models
 
@@ -78,15 +80,15 @@ export TORCH_HOME="$PWD/runs/torch-cache"
 .venv/bin/python code/dashboard.py --architecture hierarchical --epochs 4
 ```
 
-Click **开始训练** when ready. This run writes to `runs/hierarchical`. The model fits S1 and S2 prototypes after restoration and feature extraction, then trains the caption decoder. S1 compares pooled channel means. S2 also uses pooled channel standard deviations and searches only under the selected S1. The defaults are `0.75` for broad S1 groups and `0.85` for selective S2 matching. Cosine confidence scales the vocabulary hint, so a borderline route has less influence than a close prototype match.
+Click **开始训练** when ready. This run writes to `runs/hierarchical`. The model fits S1 and S2 prototypes after restoration and feature extraction, then trains the caption decoder. S1 compares pooled channel means. S2 also uses pooled channel standard deviations and searches only under the selected S1. Both use a default cosine threshold of `0.85`.
 
-The run writes `routing.json` before caption training. It includes S1/S2 assignment counts, accepted-score quantiles, training group sizes, example image IDs, frequent training-caption words, and per-image validation routes. The validation assignments allow separate evaluation of S2, S1-only, and global-fallback predictions. An image can fall back to S1 or to the shared decoder. The saved caption checkpoint contains the frozen prototypes and the parameters for their vocabulary scores. Standard `validation`, `test`, and `preview` commands select the architecture from the checkpoint.
+The run writes `routing.json` before caption training. It includes S1/S2 assignment counts on training and validation, training group sizes, example image IDs, and frequent words from the training captions. An image can fall back to S1 or to the shared decoder. The saved caption checkpoint contains the frozen prototypes and the parameters for their vocabulary scores. Standard `validation`, `test`, and `preview` commands select the architecture from the checkpoint.
 
 To compare thresholds, change one level and use a separate run directory. The original thresholds are loaded when a run resumes.
 
 ```sh
 .venv/bin/python code/dashboard.py --architecture hierarchical --epochs 4 \
-  --s1-threshold 0.85 --run runs/hierarchical-s1-085
+  --s1-threshold 0.75 --run runs/hierarchical-s1-075
 ```
 
 Compare the generated captions with the restoration model at the same caption epoch using the course validation scorer. Keep the test split for final inference with the selected checkpoint.

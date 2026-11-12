@@ -105,6 +105,9 @@ class SpatialCaptioner(nn.Module):
     def word_bias(self, features):
         return None
 
+    def generation_rewards(self, features):
+        return None
+
     def decode(self, words, hidden, regions, keys, bias=None):
         states, hidden = self.decoder(self.embedding(words), hidden)
         scores = torch.bmm(self.query(states), keys) / 16  # sqrt of the region dimension
@@ -134,6 +137,7 @@ class SpatialCaptioner(nn.Module):
         bias = self.word_bias(features)
         if bias is not None:
             bias = bias.repeat_interleave(width, dim=0)
+        rewards = self.generation_rewards(features)
 
         words = torch.full((batch * width, 1), BOS, device=device)
         sequences = torch.empty((batch, width, 0), dtype=torch.long, device=device)
@@ -155,6 +159,10 @@ class SpatialCaptioner(nn.Module):
             candidate_lengths = lengths + (~finished).long()
             penalty = ((5 + candidate_lengths) / 6).pow(0.7).unsqueeze(-1)
             candidates = scores.unsqueeze(-1) + log_probs
+            if rewards is not None:
+                unused = rewards.unsqueeze(1).expand(-1, width, -1).clone()
+                unused.scatter_(2, sequences, 0.0)
+                candidates = candidates + unused
             choices = (candidates / penalty).flatten(1).topk(width, dim=1).indices
             parents, next_words = choices // vocab_size, choices % vocab_size
             scores = candidates.flatten(1).gather(1, choices)
@@ -173,9 +181,8 @@ class SpatialCaptioner(nn.Module):
 class HierarchicalCaptioner(SpatialCaptioner):
     """Use coarse and fine prototypes to adjust the shared decoder's word scores."""
 
-    def __init__(self, size, pretrained, thresholds, state, confidence_gating=True):
+    def __init__(self, size, pretrained, thresholds, state):
         super().__init__(size, pretrained=pretrained, restore=True)
-        self.confidence_gating = confidence_gating
         s1_count = len(state["hierarchy.s1"]) - 1 if state is not None else 0
         s2_count = len(state["hierarchy.s2"]) - 1 if state is not None else 0
         self.hierarchy = ImageHierarchy(s1_count, s2_count, thresholds)
@@ -187,34 +194,16 @@ class HierarchicalCaptioner(SpatialCaptioner):
         nn.init.zeros_(self.category_bias[-1].weight)
 
     def word_bias(self, features):
-        parent, child, s1_scores, s2_scores = self.hierarchy.route_with_scores(features)
-        if not self.confidence_gating:
-            hints = torch.cat((self.hierarchy.s1[parent], self.hierarchy.s2[child]), dim=1)
-            return self.category_bias(hints)
-
-        # A match barely above its threshold should have less influence than a
-        # near-identical match. This permits broader S1 coverage without giving
-        # uncertain routes the same vocabulary prior as confident ones.
-        thresholds = self.hierarchy.thresholds
-        s1_confidence = ((s1_scores - thresholds[0]) / (1 - thresholds[0]).clamp_min(1e-6)).clamp(0, 1)
-        s2_confidence = ((s2_scores - thresholds[1]) / (1 - thresholds[1]).clamp_min(1e-6)).clamp(0, 1)
-        s1_confidence = s1_confidence * parent.ne(0)
-        s2_confidence = s2_confidence * child.ne(0) * s1_confidence
-        hints = torch.cat((
-            self.hierarchy.s1[parent] * s1_confidence.unsqueeze(1),
-            self.hierarchy.s2[child] * s2_confidence.unsqueeze(1),
-        ), dim=1)
-
-        # Keep a category prior from overwhelming the image-conditioned decoder.
-        return self.category_bias(hints).tanh()
+        parent, child = self.hierarchy.route(features)
+        hints = torch.cat((self.hierarchy.s1[parent], self.hierarchy.s2[child]), dim=1)
+        return self.category_bias(hints)
 
 
-def build_captioner(architecture, size, pretrained=False, *, thresholds=DEFAULT_THRESHOLDS, state=None,
-                    confidence_gating=True):
+def build_captioner(architecture, size, pretrained=False, *, thresholds=DEFAULT_THRESHOLDS, state=None):
     if architecture == "baseline":
         return Captioner(size, pretrained=pretrained)
     if architecture in {"spatial", "restoration"}:
         return SpatialCaptioner(size, pretrained=pretrained, restore=architecture == "restoration")
     if architecture == "hierarchical":
-        return HierarchicalCaptioner(size, pretrained, thresholds, state, confidence_gating)
+        return HierarchicalCaptioner(size, pretrained, thresholds, state)
     raise ValueError(f"Unknown model architecture: {architecture}")
