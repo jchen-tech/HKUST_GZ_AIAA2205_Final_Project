@@ -1,0 +1,10 @@
+图像复原 CNN · 2 轮。训练 token 在描述生成阶段开始统计。
+复原 CNN 第 1/2 轮 · 像素 L1 0.01958
+复原 CNN 第 2/2 轮 · 像素 L1 0.01808
+hierarchical · 提取训练和验证图像特征。
+学习 S1/S2 图像分组 · 余弦阈值 0.850 / 0.850。
+验证路由 · S1 567/2500 · S2 480/2500 · runs/hierarchical/routing.json
+第 1/4 轮 · 训练 CE 2.2072 · 验证 CE 1.5644 · runs/hierarchical/model/epoch-1.pt
+第 2/4 轮 · 训练 CE 1.3876 · 验证 CE 1.3823 · runs/hierarchical/model/epoch-2.pt
+第 3/4 轮 · 训练 CE 1.1672 · 验证 CE 1.3284 · runs/hierarchical/model/epoch-3.pt
+第 4/4 轮 · 训练 CE 1.0255 · 验证 CE 1.3164 · runs/hierarchical/model/epoch-4.pt
