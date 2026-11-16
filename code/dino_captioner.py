@@ -15,15 +15,18 @@ from torch.nn import functional as F
 from transformers import Dinov2Config, Dinov2Model
 
 from caption_models import EOS, PAD, SpatialCaptioner
-from train_and_predict import atomic_write, encode_caption, tokens
+from keyword_captioning import asymmetric_keyword_loss, keyword_targets, training_keywords
+from train_and_predict import atomic_write, device_for, encode_caption, tokens
 
 
 ENCODER_ID = "facebook/dinov2-small"
 ENCODER_REVISION = "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+DEFAULT_KEYWORD_BONUS = 0.35
 
 
 def load_encoder(source):
-    revision = ENCODER_REVISION if source == ENCODER_ID else None
+    revision = {ENCODER_ID: ENCODER_REVISION,
+                "facebook/dinov2-base": "f9e44c814b77203eaa57a6bdbbd535f21ede1415"}.get(source)
     return Dinov2Model.from_pretrained(source, revision=revision)
 
 
@@ -112,6 +115,32 @@ class Decoder(SpatialCaptioner):
         return self.output(self.dropout(torch.cat((states, context), -1))), hidden
 
 
+class KeywordDecoder(Decoder):
+    """Predict which content words are supported by the image features."""
+
+    def __init__(self, vocab_size, keyword_ids, reward_weight, feature_dim=384):
+        super().__init__(vocab_size, feature_dim)
+        self.register_buffer("keyword_ids", torch.tensor(keyword_ids, dtype=torch.long), persistent=False)
+        self.reward_weight = reward_weight
+        self.keyword_head = nn.Linear(512, len(keyword_ids))
+        nn.init.constant_(self.keyword_head.bias, -2.0)
+
+    def keyword_logits(self, visual):
+        regions = self.regions(visual).relu()
+        summary = torch.cat((regions[:, 0], regions[:, 1:].mean(dim=1)), dim=1)
+        return self.keyword_head(summary)
+
+    def generation_rewards(self, visual):
+        if not self.reward_weight:
+            return None
+        scores = self.keyword_logits(visual).sigmoid()
+        scores, indices = scores.topk(min(6, len(self.keyword_ids)), dim=1)
+        rewards = self.reward_weight * (scores - 0.35).clamp_min(0) / 0.65
+        return visual.new_zeros((len(visual), self.output.out_features)).scatter_(
+            1, self.keyword_ids[indices], rewards
+        )
+
+
 @torch.inference_mode()
 def predictions(model, visual, rows, vocab, output, device):
     model.eval()
@@ -150,28 +179,55 @@ def train(args, device):
     vocab = ["<pad>", "<bos>", "<eos>", "<unk>"] + sorted(w for w, n in counts.items() if n >= 2)
     lookup = {w: i for i, w in enumerate(vocab)}
     targets = torch.tensor([encode_caption(s, lookup) for _, s in train_rows])
-    model = Decoder(len(vocab), encoder.config.hidden_size).to(device)
+    keyword_config = {}
+    labels = None
+    if args.keywords:
+        # Extract keywords from the same truncated caption sequences seen by the GRU.
+        captions = [" ".join(vocab[index] for index in row if index >= 4) for row in targets.tolist()]
+        ids = training_keywords(vocab, captions)
+        if not ids:
+            raise ValueError("No content words reach the minimum training frequency")
+        weight = args.keyword_bonus if args.keyword_bonus is not None else DEFAULT_KEYWORD_BONUS
+        keyword_config = dict(keyword_ids=ids, keyword_bonus=weight)
+        labels = keyword_targets(targets, ids, len(vocab))
+        model = KeywordDecoder(len(vocab), ids, weight, encoder.config.hidden_size).to(device)
+        print(f"Keyword supervision: {len(ids)} terms; decoding bonus {weight:g}", flush=True)
+    else:
+        model = Decoder(len(vocab), encoder.config.hidden_size).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs, eta_min=0.00022)
     milestones = {min(4, args.epochs), min(8, args.epochs), args.epochs}
     for epoch in range(1, args.epochs + 1):
         model.train()
-        for idx in torch.randperm(len(visual)).split(64):
+        # Keep batch order fixed across the decoder variants for a matched comparison.
+        order = None if args.v4_shuffle else torch.Generator().manual_seed(2026 + epoch)
+        caption_total = torch.zeros((), device=device)
+        keyword_total = torch.zeros((), device=device)
+        batches = 0
+        for idx in torch.randperm(len(visual), generator=order).split(64):
             y = targets[idx].to(device)
-            logits = model(visual[idx].to(device).float(), y[:, :-1])
+            batch = visual[idx].to(device).float()
+            logits = model(batch, y[:, :-1])
             loss = F.cross_entropy(logits.flatten(0, 1), y[:, 1:].flatten(), ignore_index=PAD,
                                    label_smoothing=0.04)
+            caption_total += loss.detach()
+            if labels is not None:
+                auxiliary = asymmetric_keyword_loss(model.keyword_logits(batch), labels[idx].to(device))
+                keyword_total += auxiliary.detach()
+                loss = loss + 0.1 * auxiliary
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.)
             optimizer.step()
+            batches += 1
         scheduler.step()
-        print(f"Finished epoch {epoch}/{args.epochs}", flush=True)
+        print(f"Epoch {epoch}/{args.epochs} · caption loss {caption_total.item() / batches:.4f}"
+              + (f" · keyword loss {keyword_total.item() / batches:.4f}" if labels is not None else ""), flush=True)
         if epoch in milestones:
             state = dict(encoder=checkpoint_weights(encoder, args.half_encoder_checkpoint),
                          config=encoder.config.to_dict(), half_encoder_checkpoint=args.half_encoder_checkpoint,
                          decoder=model.state_dict(), vocab=vocab, epoch=epoch,
-                         image_size=args.image_size, grid_size=args.grid_size)
+                         image_size=args.image_size, grid_size=args.grid_size, **keyword_config)
             write_checkpoint(state, run / f"epoch-{epoch}.pt")
             predictions(model, valid, valid_rows, vocab, run / f"validation-{epoch}.csv", device)
 
@@ -181,19 +237,33 @@ def main():
     parser.add_argument("mode", choices=["train", "validation", "test", "export-decoder", "assemble"])
     parser.add_argument("--data", type=Path, default=Path("AIAA2205Project"))
     parser.add_argument("--encoder", default=ENCODER_ID)
+    parser.add_argument("--v4-shuffle", action="store_true", help="Use the seeded V4 batch order for architecture comparisons")
     parser.add_argument("--half-encoder-checkpoint", action="store_true",
                         help="Round frozen encoder weights to FP16 before extraction and store them in FP16.")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
+    parser.add_argument("--keywords", action="store_true", help="Train the V5 auxiliary keyword predictor")
+    parser.add_argument("--keyword-bonus", type=float,
+                        help="Override the training setting or validation-only beam bonus (0–1)")
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--image-batch", type=int, default=24)
     parser.add_argument("--image-size", type=int, default=224, help="Training image side in pixels")
     parser.add_argument("--grid-size", type=int, default=4, help="Training attention grid side")
     parser.add_argument("--feature-dir", type=Path, help="Export training and validation features for comparisons")
-    parser.add_argument("--run", type=Path, default=Path("runs/dino"))
+    parser.add_argument("--run", type=Path)
     parser.add_argument("--checkpoint", type=Path)
     args = parser.parse_args()
     if min(args.epochs, args.image_batch, args.image_size, args.grid_size) < 1:
         parser.error("Use positive epochs and image batch size")
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if args.keywords and args.mode != "train":
+        parser.error("--keywords is only needed during training")
+    if args.keyword_bonus is not None:
+        if not 0 <= args.keyword_bonus <= 1:
+            parser.error("--keyword-bonus must be between 0 and 1")
+        if args.mode != "validation" and not (args.mode == "train" and args.keywords):
+            parser.error("--keyword-bonus applies only to keyword training and validation")
+    if args.run is None:
+        args.run = Path("runs/dino-keywords" if args.keywords else "runs/dino")
+    device = device_for(args.device)
     torch.set_num_threads(3)
     if args.mode == "train":
         return train(args, device)
@@ -209,9 +279,15 @@ def main():
             raise ValueError("Encoder weights do not match the trained decoder")
         state["encoder"] = weights
         return write_checkpoint(state, args.run / "model" / "final_model.pt")
+    if "keyword_ids" in state:
+        weight = state["keyword_bonus"] if args.keyword_bonus is None else args.keyword_bonus
+        model = KeywordDecoder(len(state["vocab"]), state["keyword_ids"], weight, state["config"]["hidden_size"])
+    else:
+        if args.keyword_bonus is not None:
+            parser.error("This checkpoint does not include a keyword predictor")
+        model = Decoder(len(state["vocab"]), state["config"]["hidden_size"])
     encoder = Dinov2Model(Dinov2Config.from_dict(state["config"]))
     encoder.load_state_dict(state["encoder"])
-    model = Decoder(len(state["vocab"]), encoder.config.hidden_size)
     model.load_state_dict(state["decoder"])
     rows = samples(args.data, args.mode.title())
     visual = features(encoder.to(device), rows, device, args.image_batch,

@@ -153,7 +153,7 @@ if __name__ == "__main__":
                         help="defaults to restoration for a new run")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--restoration-epochs", type=int, help="defaults to 2 for models with image restoration")
-    parser.add_argument("--s1-threshold", type=float, help="coarse cosine threshold for hierarchical runs (default 0.75)")
+    parser.add_argument("--s1-threshold", type=float, help="coarse cosine threshold for hierarchical runs (default 0.85)")
     parser.add_argument("--s2-threshold", type=float, help="fine cosine threshold for hierarchical runs (default 0.85)")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--device", choices=["auto", "cpu", "mps", "cuda"], default="auto")

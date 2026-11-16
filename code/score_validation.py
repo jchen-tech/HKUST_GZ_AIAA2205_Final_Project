@@ -95,11 +95,34 @@ def paired_summary(candidate, baseline):
                 bootstrap_resamples=len(means), bootstrap_seed=2026)
 
 
+def keyword_summary(predictions, references):
+    """Measure micro-averaged exact overlap of content word sets per image."""
+    from keyword_captioning import content_words
+
+    matched = predicted = expected = 0
+    for prediction, reference in zip(predictions, references, strict=True):
+        predicted_words = content_words(prediction)
+        reference_words = content_words(reference)
+        matched += len(predicted_words & reference_words)
+        predicted += len(predicted_words)
+        expected += len(reference_words)
+    return dict(
+        aggregation="micro",
+        precision=matched / predicted if predicted else 0.0,
+        recall=matched / expected if expected else 0.0,
+        f1=2 * matched / (predicted + expected) if predicted + expected else 0.0,
+        matched=matched,
+        predicted=predicted,
+        reference=expected,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True, help="Course dataset directory or ZIP.")
     parser.add_argument("--predictions", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, help="Compare predictions against this validation CSV.")
+    parser.add_argument("--keywords", action="store_true", help="Also report exact content word precision, recall, and F1.")
     parser.add_argument("--json", type=Path, help="Write summary JSON.")
     parser.add_argument("--per-image", type=Path, help="Write aligned per-image cosine scores to CSV.")
     parser.add_argument("--device", choices=["auto", "cpu", "cuda", "mps"], default="auto")
@@ -141,6 +164,10 @@ def main():
             summary.update(baseline=args.baseline.name, baseline_mean_cosine=float(baseline.mean()),
                            **paired_summary(scores, baseline))
             per_image.update(baseline_cosine=baseline, candidate_minus_baseline=scores - baseline)
+        if args.keywords:
+            summary["keyword_overlap"] = keyword_summary(candidate_text, labels.values())
+            if baseline_text is not None:
+                summary["baseline_keyword_overlap"] = keyword_summary(baseline_text, labels.values())
         # Release CPU tensors that may still map the temporary weights file on Windows.
         del model, tokenizer
 

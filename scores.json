@@ -1,0 +1,78 @@
+{
+  "images": 2500,
+  "scores": {
+    "v4": {
+      "predictions": "validation_predictions.csv",
+      "mean_cosine": 0.6518554091453552,
+      "keyword_overlap": {
+        "aggregation": "micro",
+        "precision": 0.5389819321838132,
+        "recall": 0.49131383018726027,
+        "f1": 0.5140451648438115,
+        "matched": 6533,
+        "predicted": 12121,
+        "reference": 13297
+      }
+    },
+    "v5_epoch_4": {
+      "predictions": "validation-4.csv",
+      "mean_cosine": 0.6312334537506104,
+      "keyword_overlap": {
+        "aggregation": "micro",
+        "precision": 0.5277897830408851,
+        "recall": 0.4592013236068286,
+        "f1": 0.49111236226172283,
+        "matched": 6106,
+        "predicted": 11569,
+        "reference": 13297
+      },
+      "mean_delta": -0.020621964036673306,
+      "paired_bootstrap_ci95": [
+        -0.02687444240407087,
+        -0.01417745902713389
+      ],
+      "bootstrap_resamples": 5000,
+      "bootstrap_seed": 2026
+    },
+    "v5_epoch_8": {
+      "predictions": "validation-8.csv",
+      "mean_cosine": 0.648864209651947,
+      "keyword_overlap": {
+        "aggregation": "micro",
+        "precision": 0.5427257525083612,
+        "recall": 0.48815522298262765,
+        "f1": 0.5139961198875559,
+        "matched": 6491,
+        "predicted": 11960,
+        "reference": 13297
+      },
+      "mean_delta": -0.0029911867920309307,
+      "paired_bootstrap_ci95": [
+        -0.009116244323300196,
+        0.0029349996673967674
+      ],
+      "bootstrap_resamples": 5000,
+      "bootstrap_seed": 2026
+    },
+    "v5_epoch_12": {
+      "predictions": "validation-12.csv",
+      "mean_cosine": 0.6565806865692139,
+      "keyword_overlap": {
+        "aggregation": "micro",
+        "precision": 0.5457002457002457,
+        "recall": 0.5010904715349327,
+        "f1": 0.5224448190692751,
+        "matched": 6663,
+        "predicted": 12210,
+        "reference": 13297
+      },
+      "mean_delta": 0.004725259662047028,
+      "paired_bootstrap_ci95": [
+        -0.0012701539762597532,
+        0.010639752083085477
+      ],
+      "bootstrap_resamples": 5000,
+      "bootstrap_seed": 2026
+    }
+  }
+}
