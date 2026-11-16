@@ -1,0 +1,32 @@
+{
+  "images": 2500,
+  "predictions": "validation_predictions.csv",
+  "mean_cosine": 0.6750087141990662,
+  "baseline": "validation-12.csv",
+  "baseline_mean_cosine": 0.6565806865692139,
+  "mean_delta": 0.01842805477194488,
+  "paired_bootstrap_ci95": [
+    0.011107259447518735,
+    0.025773911096248766
+  ],
+  "bootstrap_resamples": 5000,
+  "bootstrap_seed": 2026,
+  "keyword_overlap": {
+    "aggregation": "micro",
+    "precision": 0.5565302943346725,
+    "recall": 0.5104910882153869,
+    "f1": 0.5325174550874716,
+    "matched": 6788,
+    "predicted": 12197,
+    "reference": 13297
+  },
+  "baseline_keyword_overlap": {
+    "aggregation": "micro",
+    "precision": 0.5457002457002457,
+    "recall": 0.5010904715349327,
+    "f1": 0.5224448190692751,
+    "matched": 6663,
+    "predicted": 12210,
+    "reference": 13297
+  }
+}

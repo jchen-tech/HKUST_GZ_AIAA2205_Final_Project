@@ -1,0 +1,24 @@
+{
+  "confirmation_images": 1000,
+  "baseline_mean": 0.6495383977890015,
+  "candidate_mean": 0.6706188917160034,
+  "mean_delta": 0.021080411057919263,
+  "paired_bootstrap_ci95": [
+    0.009035990618960932,
+    0.03279271763861178
+  ],
+  "bootstrap_resamples": 5000,
+  "bootstrap_seed": 2026,
+  "promote": true,
+  "comparison": {
+    "path": "validation-12.csv",
+    "mean": 0.6604587435722351,
+    "mean_delta": 0.010160155279561878,
+    "paired_bootstrap_ci95": [
+      -0.0013942464688792824,
+      0.02153315545306541
+    ],
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026
+  }
+}

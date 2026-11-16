@@ -3,6 +3,7 @@
 /runs/
 *.pt
 !/results/v4/decoder.pt
+!/results/v6/decoder.pt
 *.safetensors
 
 # Python caches and virtual environments

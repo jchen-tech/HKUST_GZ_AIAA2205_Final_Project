@@ -1,0 +1,18 @@
+{
+  "select_images": 1500,
+  "scores": {
+    "results\\v4\\validation_predictions.csv": 0.6534000635147095,
+    "runs\\v4-continued\\validation-16.csv": 0.6514400243759155,
+    "runs\\v4-continued\\validation-20.csv": 0.6470651626586914,
+    "runs\\detail-224\\validation-8.csv": 0.6558221578598022,
+    "runs\\detail-224\\validation-12.csv": 0.6637868881225586,
+    "runs\\detail-336\\validation-8.csv": 0.6654224395751953,
+    "runs\\detail-336\\validation-12.csv": 0.6707324981689453,
+    "runs\\detail-base-336\\validation-8.csv": 0.6724457144737244,
+    "runs\\detail-base-336\\validation-16.csv": 0.6779353618621826,
+    "runs\\semantic\\validation_predictions.csv": 0.6632164120674133
+  },
+  "selected": "runs\\detail-base-336\\validation-16.csv",
+  "selected_sha256": "eadb76c23b225cf1ca3da21d2c55ed91691620ce7fde18b8c23ebfac0297598a",
+  "baseline_sha256": "37ab098a3e04ace6558ebd753a85773891cb596e3b0c006fd188bed1a2b4357f"
+}

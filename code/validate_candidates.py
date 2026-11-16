@@ -26,6 +26,7 @@ def main():
     p.add_argument("--data", type=Path, default=Path("AIAA2205Project"))
     p.add_argument("--baseline", type=Path, default=Path("results/v4/validation_predictions.csv"))
     p.add_argument("--candidate", type=Path, nargs="+")
+    p.add_argument("--comparison", type=Path, help="Additional fixed reference system for confirmation")
     p.add_argument("--out", type=Path, default=Path("runs/v5-eval"))
     args = p.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
@@ -67,10 +68,14 @@ def main():
         if file_hash(selected) != selection["selected_sha256"] or file_hash(args.baseline) != selection["baseline_sha256"]:
             raise ValueError("Predictions changed after selection")
         keys = ids[1500:]
-        old, new = score_files(keys, [args.baseline, selected])
+        paths = [args.baseline, selected] + ([args.comparison] if args.comparison else [])
+        old, new, *extra = score_files(keys, paths)
         result = dict(confirmation_images=len(keys), baseline_mean=float(old.mean()), candidate_mean=float(new.mean()),
                       **paired_summary(new, old))
         result["promote"] = result["paired_bootstrap_ci95"][0] > 0
+        if extra:
+            result["comparison"] = dict(path=str(args.comparison), mean=float(extra[0].mean()),
+                                        **paired_summary(new, extra[0]))
         (args.out / "confirmation.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         with (args.out / "confirmation_pairs.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)

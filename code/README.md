@@ -1,5 +1,24 @@
 # AIAA 2205 image captioning
 
+## V6
+
+以下命令从仓库根目录执行。本次使用 PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128 和 transformers 4.57.6。课程 ZIP 解压为 `AIAA2205Project/`。组装只需首次下载 [DINOv2-Base](https://huggingface.co/facebook/dinov2-base/tree/f9e44c814b77203eaa57a6bdbbd535f21ede1415)；脚本固定上游版本，并核验与仓库内解码器配对的编码器张量哈希。使用已有的官方权重和配置文件时，也可将 `--encoder` 指向本地目录。
+
+```powershell
+python code/dino_captioner.py assemble --encoder facebook/dinov2-base --checkpoint results/v6/decoder.pt --run runs/v6-shared
+python code/dino_captioner.py validation --checkpoint runs/v6-shared/model/final_model.pt --run runs/v6-shared --image-batch 12
+python code/score_validation.py --data AIAA2205Project --predictions runs/v6-shared/validation_predictions.csv --baseline validation-12.csv --keywords
+python code/dino_captioner.py test --checkpoint runs/v6-shared/model/final_model.pt --run runs/v6-shared --image-batch 12
+```
+
+完整提交模型是组装后的 `model/final_model.pt`。解码器和编码器合并后，推理可以离线执行。仓库的 `results/v6/validation_predictions.csv` 与本机组装后复跑结果逐字节一致。测试推理对应的结果为 `results/v6/test_predictions.csv`。
+
+从头训练时使用独立输出目录。本次对照沿用第四版的随机批次顺序、解码器 dropout 0.22、标签平滑 0.04 以及余弦学习率计划。冻结编码器先按 FP16 精度取整，再提取特征，使推理与训练阶段使用相同的权重。
+
+```powershell
+python code/dino_captioner.py train --encoder facebook/dinov2-base --image-size 336 --grid-size 8 --image-batch 12 --half-encoder-checkpoint --v4-shuffle --epochs 16 --run runs/v6-retrain
+```
+
 ## Keyword experiment
 
 从项目根目录在终端手动开始第五版训练。现有虚拟环境已包含依赖。首次运行会下载第四版使用的固定版本 DINOv2-Small。也可以用 `--encoder` 指向已有的本地编码器目录。
