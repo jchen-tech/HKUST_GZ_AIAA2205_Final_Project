@@ -1,0 +1,31 @@
+{
+  "source": "AutoDL validation summary supplied by the experiment operator",
+  "training_images": 12000,
+  "decoder_epochs": 16,
+  "encoder_hidden_size": 768,
+  "visual_tokens": 65,
+  "validation": {
+    "images": 2500,
+    "base": {"minilm": 0.6745538115501404, "keyword_micro_f1": 0.5320258874289077},
+    "gru_control": {"minilm": 0.6712878942489624, "keyword_micro_f1": 0.5345272542425902},
+    "transformer": {"minilm": 0.6774297952651978, "keyword_micro_f1": 0.5402806854307203},
+    "transformer_vs_base": {
+      "minilm_mean_delta": 0.0028759180918335914,
+      "minilm_paired_bootstrap_ci95": [-0.0037134372723475095, 0.009357386659989128]
+    },
+    "transformer_vs_gru_control": {
+      "minilm_mean_delta": 0.00614188012792,
+      "minilm_paired_bootstrap_ci95": [-0.0001639046852980001, 0.012789165995649998]
+    }
+  },
+  "confirmation_subset_of_validation": {
+    "images": 1000,
+    "minilm": {"base": 0.6696262717979999, "gru_control": 0.672542812317, "transformer": 0.6778607534014},
+    "transformer_vs_base": {
+      "minilm_mean_delta": 0.008234481603400002,
+      "minilm_paired_bootstrap_ci95": [-0.0022804879852149993, 0.0189826807513]
+    }
+  },
+  "bootstrap_resamples": 5000,
+  "bootstrap_seed": 2026
+}
