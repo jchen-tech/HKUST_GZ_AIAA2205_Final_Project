@@ -1,0 +1,9 @@
+{
+  "mean_delta": 0.015298482028744002,
+  "paired_bootstrap_ci95": [
+    0.008177797582659001,
+    0.022281494347048982
+  ],
+  "bootstrap_resamples": 5000,
+  "bootstrap_seed": 2026
+}

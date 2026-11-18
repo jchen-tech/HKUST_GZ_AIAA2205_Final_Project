@@ -1,0 +1,33 @@
+{
+  "selected_tokens": 257,
+  "systems": {
+    "145": {
+      "grid": 12,
+      "original_minilm": 0.6980314254760742,
+      "final_minilm": 0.7028741240501404,
+      "keyword_f1": 0.561381719386765,
+      "confirmation_minilm": 0.6991171836853027,
+      "checkpoint": "v16-token-ablation/grid12/v16.pt",
+      "checkpoint_bytes": 195592056
+    },
+    "257": {
+      "grid": 16,
+      "original_minilm": 0.7033597826957703,
+      "final_minilm": 0.7072954177856445,
+      "keyword_f1": 0.5715065289417267,
+      "confirmation_minilm": 0.708818256855011,
+      "checkpoint": "v16-token-ablation/grid16/v16.pt",
+      "checkpoint_bytes": 195656376
+    },
+    "325": {
+      "grid": 18,
+      "original_minilm": 0.7041800022125244,
+      "final_minilm": 0.7068179845809937,
+      "keyword_f1": 0.5686083258554094,
+      "confirmation_minilm": 0.7041401267051697,
+      "checkpoint": "v16-token-ablation/grid18/v16.pt",
+      "checkpoint_bytes": 195694008
+    }
+  },
+  "note": "Single-seed development validation; formal test score is unknown. The planned 577-token arm was replaced with 325 before launch."
+}
