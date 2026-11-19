@@ -1,10 +1,10 @@
 # AIAA 2205 · 图像描述生成
 
-**本分支的 V17 在 2,500 张验证图上得到 0.71073，同机 V16-257 为 0.70701。** V17 复用冻结的 DINOv3-Base 和现有解码器，用训练描述学到的内容词证据帮助选择最终句子。生成候选和重排的耗时从 176.0 秒降到 57.5 秒，计时不含图像特征提取。完整模型为 197,289,748 字节，满足课程 200 MB 限制。[V17 复现说明](experiments/v17/README.md) · [完整模型（Git LFS）](model/final_model.pt) · [测试集预测](results/v17/test_predictions.csv)
+**V18 在 2,500 张验证图上的课程 MiniLM 平均相似度为 0.71197，V17 为 0.71073。** V18 沿用 V17 权重，用原图和水平镜像共同判断哪条候选描述更符合图像。它改写了 762 条验证描述，完整模型为 197,287,201 字节，符合课程的 200 MB 限制。[V18 复现说明](experiments/v18/README.md) · [完整模型（Git LFS）](model/final_model.pt) · [2,625 条测试预测](results/v18/test_predictions.csv)
 
-先在 1,500 张图上锁定候选，再对其余 1,000 张做配对比较。V17 在这 1,000 张上比 V16 高 0.00271，95% 区间为 [0.00007, 0.00541]。该划分在历史选模中已经使用，正式测试分数由教师评测。[所有候选与逐项指标](results/v17/scores.json) · [队友的 V16-257 实验](experiments/v16-token-ablation/README.md)
+先在 1,500 张图上选出双视角方案，再用另外 1,000 张确认。确认集比 V17 高 0.00103，配对差值的 95% 区间为 −0.00323 至 +0.00527，增益仍有不确定性。同机使用已缓存的特征时，V18 的候选生成和重排耗时 94.2 秒，V17 耗时 82.0 秒。另一个只用束宽 24 的方案用时 31.5 秒，并逐字复现了这批图的全部 V17 描述。正式测试分数由教师评测。[完整对照](results/v18/scores.json) · [运行计时](results/v18/validation_manifest.json)
 
-历史版本的运行步骤和预测保留在各自目录。[第六版复现步骤](code/README.md#v6) · [第六版测试预测](results/v6/test_predictions.csv)
+历次模型与结果可在对应版本中查阅。[V17 实验](experiments/v17/README.md) · [队友的 V16-257 实验](experiments/v16-token-ablation/README.md) · [第六版复现步骤](code/README.md#v6) · [第六版测试预测](results/v6/test_predictions.csv)
 
 ## 第六版 · 更细的图像区域与留出验证
 

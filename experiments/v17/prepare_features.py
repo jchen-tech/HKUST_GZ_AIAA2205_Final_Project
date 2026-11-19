@@ -40,7 +40,7 @@ def prepare(args, state, split):
     ident = dict(ids=[p.stem for p, _ in rows], encoder=encoder_digest(state['encoder_v15']), grid=16,
                  format='cls+mean' if summaries_only else 'all', size=384, image_batch=args.image_batch)
     if path.exists() and meta.exists() and json.loads(meta.read_text()) == ident:
-        values = np.load(path, mmap_mode='c')
+        values = np.load(path, mmap_mode='r' if getattr(args, 'readonly_cache', False) else 'c')
         if values.shape == shape and values.dtype == np.float16:
             return torch.from_numpy(values), rows
     model = new_encoder()
@@ -61,7 +61,8 @@ def prepare(args, state, split):
     meta.unlink(missing_ok=True)
     tmp.replace(path)
     meta.write_text(json.dumps(ident))
-    return torch.from_numpy(np.load(path, mmap_mode='c')), rows
+    mode = 'r' if getattr(args, 'readonly_cache', False) else 'c'
+    return torch.from_numpy(np.load(path, mmap_mode=mode)), rows
 
 
 if __name__ == '__main__':

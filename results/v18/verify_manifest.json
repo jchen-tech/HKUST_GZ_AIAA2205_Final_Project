@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "grounded": "b0666412388bcb3d5ab814e1200d894546b60dd12aa565d7aedecb55766b493e"
+  },
+  "seconds": {
+    "grounded": 69.30422159994487
+  },
+  "feature_preparation_seconds": 0.38785890000872314,
+  "original_features_seconds": 0.20898969995323569,
+  "second_view_features_seconds": 0.17886920005548745,
+  "checkpoint_sha256": "48768921d3f66f579fddead5c48fb4eb25f0c4ea82da162e281b91ad1e9aa86a",
+  "rows": 2500,
+  "device": "cuda",
+  "image_batch": 12,
+  "decode_batch": 8
+}

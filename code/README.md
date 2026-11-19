@@ -1,6 +1,6 @@
 # AIAA 2205 image captioning
 
-V17 的模型下载、验证与推理命令见 [V17 运行说明](../experiments/v17/README.md)。
+当前完整模型使用 V18 的双视角推理流程。[V18 模型下载、验证与推理](../experiments/v18/README.md) · [V17 历史运行说明](../experiments/v17/README.md)
 
 ## V6
 

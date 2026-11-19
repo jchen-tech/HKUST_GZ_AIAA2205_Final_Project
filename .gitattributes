@@ -1,4 +1,6 @@
 # Preserve exact shared artifacts whose SHA-256 is checked after a clone.
 results/v17/*.csv -text whitespace=cr-at-eol
 results/v17/*.json -text whitespace=cr-at-eol
+results/v18/*.csv -text whitespace=cr-at-eol
+results/v18/*.json -text whitespace=cr-at-eol
 model/final_model.pt filter=lfs diff=lfs merge=lfs -text
