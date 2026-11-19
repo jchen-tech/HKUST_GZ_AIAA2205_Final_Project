@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "keywords": "2c386ea014ddebcafc4c4202f6e621ef999810b946280119461e8c4534daf4f3"
+  },
+  "seconds": {
+    "keywords": 75.06868729996495
+  },
+  "rows": 2500,
+  "device": "cuda",
+  "decode_batch": 8,
+  "image_batch": 12,
+  "checkpoint_sha256": "2ba9c1ec3c2d77e7512e06edf66a2c965d187e78177223aae48d090095723e58",
+  "base_sha256": "6335310a91612612f8bd90f03ff66a62e7af6ff8f18865d046da15064d5a6e36"
+}

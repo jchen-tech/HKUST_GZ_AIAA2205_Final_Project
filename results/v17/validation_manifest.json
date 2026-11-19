@@ -1,0 +1,21 @@
+{
+  "sha256": {
+    "v16": "234d3dd580b65e2609f2487231a50ca39ab116f9288eabf873028fdfdf561fe8",
+    "cached": "234d3dd580b65e2609f2487231a50ca39ab116f9288eabf873028fdfdf561fe8",
+    "wide": "62d9f0b48511e6b7d7ed9179645d010606309a13f5bb83a1c83d83df1d74c8e2",
+    "keywords": "2c386ea014ddebcafc4c4202f6e621ef999810b946280119461e8c4534daf4f3"
+  },
+  "seconds": {
+    "v16": 175.9877946000779,
+    "cached": 29.656286100042053,
+    "wide": 56.82590370008256,
+    "keywords": 57.45252470008563
+  },
+  "rows": 2500,
+  "device": "cuda",
+  "decode_batch": 8,
+  "image_batch": 12,
+  "checkpoint_sha256": "6335310a91612612f8bd90f03ff66a62e7af6ff8f18865d046da15064d5a6e36",
+  "base_sha256": "6335310a91612612f8bd90f03ff66a62e7af6ff8f18865d046da15064d5a6e36",
+  "head_sha256": "f7eee1b83aba5ed8ca1c1f5788eb61a3468f917c4e80d08cbc95343a82c38111"
+}

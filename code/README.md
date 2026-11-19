@@ -1,5 +1,7 @@
 # AIAA 2205 image captioning
 
+V17 的模型下载、验证与推理命令见 [V17 运行说明](../experiments/v17/README.md)。
+
 ## V6
 
 以下命令从仓库根目录执行。本次使用 PyTorch 2.11.0+cu128、torchvision 0.26.0+cu128 和 transformers 4.57.6。课程 ZIP 解压为 `AIAA2205Project/`。组装只需首次下载 [DINOv2-Base](https://huggingface.co/facebook/dinov2-base/tree/f9e44c814b77203eaa57a6bdbbd535f21ede1415)；脚本固定上游版本，并核验与仓库内解码器配对的编码器张量哈希。使用已有的官方权重和配置文件时，也可将 `--encoder` 指向本地目录。

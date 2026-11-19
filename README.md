@@ -1,6 +1,10 @@
 # AIAA 2205 · 图像描述生成
 
-**当前主分支使用第六版模型。** 队友可按[第六版复现步骤](code/README.md#v6)组装包含全部权重的 `model/final_model.pt`，也可以直接下载该模型为全部 2,625 张测试图生成的 [test_predictions.csv](results/v6/test_predictions.csv)。
+**本分支的 V17 在 2,500 张验证图上得到 0.71073，同机 V16-257 为 0.70701。** V17 复用冻结的 DINOv3-Base 和现有解码器，用训练描述学到的内容词证据帮助选择最终句子。生成候选和重排的耗时从 176.0 秒降到 57.5 秒，计时不含图像特征提取。完整模型为 197,289,748 字节，满足课程 200 MB 限制。[V17 复现说明](experiments/v17/README.md) · [完整模型（Git LFS）](model/final_model.pt) · [测试集预测](results/v17/test_predictions.csv)
+
+先在 1,500 张图上锁定候选，再对其余 1,000 张做配对比较。V17 在这 1,000 张上比 V16 高 0.00271，95% 区间为 [0.00007, 0.00541]。该划分在历史选模中已经使用，正式测试分数由教师评测。[所有候选与逐项指标](results/v17/scores.json) · [队友的 V16-257 实验](experiments/v16-token-ablation/README.md)
+
+历史版本的运行步骤和预测保留在各自目录。[第六版复现步骤](code/README.md#v6) · [第六版测试预测](results/v6/test_predictions.csv)
 
 ## 第六版 · 更细的图像区域与留出验证
 
