@@ -1,0 +1,12 @@
+{
+  "select_images": 1500,
+  "scores": {
+    "runs/v16/validation_v14.csv": 0.6872739195823669,
+    "runs/v15/validation_ensemble.csv": 0.6916144490242004,
+    "runs/v16/validation_ensemble.csv": 0.6926723718643188,
+    "runs/v16/validation_reranked.csv": 0.700067937374115
+  },
+  "selected": "runs/v16/validation_reranked.csv",
+  "selected_sha256": "156e8bcb04ee29e6f96c56d1ee3d6a370b3646b7ab1f143afefa67859bd63bfa",
+  "baseline_sha256": "70fbf8fa461511fd4c2e910204f26750baa135fab36deb0e9637713adce9a53f"
+}

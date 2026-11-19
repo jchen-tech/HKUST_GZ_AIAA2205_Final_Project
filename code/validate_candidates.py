@@ -58,13 +58,13 @@ def main():
         paths = [args.baseline, *args.candidate]
         scores = [float(x.mean()) for x in score_files(ids[:1500], paths)]
         selected = paths[int(np.argmax(scores))]
-        result = dict(select_images=1500, scores=dict(zip(map(str, paths), scores)),
-                      selected=str(selected), selected_sha256=file_hash(selected),
+        result = dict(select_images=1500, scores=dict(zip((path.as_posix() for path in paths), scores)),
+                      selected=selected.as_posix(), selected_sha256=file_hash(selected),
                       baseline_sha256=file_hash(args.baseline))
         lock.write_text(json.dumps(result, indent=2), encoding="utf-8")
     else:
         selection = json.loads(lock.read_text(encoding="utf-8"))
-        selected = Path(selection["selected"])
+        selected = Path(selection["selected"].replace("\\", "/"))
         if file_hash(selected) != selection["selected_sha256"] or file_hash(args.baseline) != selection["baseline_sha256"]:
             raise ValueError("Predictions changed after selection")
         keys = ids[1500:]
@@ -79,7 +79,7 @@ def main():
         (args.out / "confirmation.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         with (args.out / "confirmation_pairs.csv").open("w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
-            writer.writerow(("image_id", "v4_cosine", "candidate_cosine"))
+            writer.writerow(("image_id", "baseline_cosine", "candidate_cosine"))
             writer.writerows(zip(keys, old, new))
     print(json.dumps(result, indent=2))
 

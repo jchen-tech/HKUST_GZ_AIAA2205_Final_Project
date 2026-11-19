@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "aae32e373ef46775f82f0bb2660a78f5f7f1b8571ebac8237be8833ef4ea0e70",
+  "images": 2500,
+  "gru_weight": 0.5,
+  "prediction_sha256": {
+    "base": "eadb76c23b225cf1ca3da21d2c55ed91691620ce7fde18b8c23ebfac0297598a",
+    "transformer": "fcffa897160de6222222afd24d4dd1d15f84a2e59f88dd13cbd5ea2a60dd1773",
+    "ensemble": "8ce10576d47d70f3a579787ea5f274cfc0268e328da7f8ff32a97b530ff36ffc"
+  }
+}

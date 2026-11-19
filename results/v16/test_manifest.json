@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha256": "dd6b5947acae2a3ed787f9c82b606cd7e0a7e656038d2cc7546ecd99dda73066",
+  "images": 2625,
+  "predictions_sha256": {
+    "reranked": "13f46898e53f96fae243c25b97702a49afb431299a5abca9484555e0431034dc"
+  },
+  "seconds": {
+    "reranked": 125.45511620002799
+  },
+  "gru_weight": 0.5,
+  "ranker_weights": [
+    0.15,
+    0.6
+  ],
+  "image_batch": 6,
+  "decode_batch": 8
+}

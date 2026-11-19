@@ -1,0 +1,11 @@
+{
+  "select_images": 1500,
+  "scores": {
+    "runs\\v15\\validation_base.csv": 0.6779353618621826,
+    "runs\\v15\\validation_transformer.csv": 0.6770018935203552,
+    "runs\\v15\\validation_ensemble.csv": 0.6916144490242004
+  },
+  "selected": "runs\\v15\\validation_ensemble.csv",
+  "selected_sha256": "8ce10576d47d70f3a579787ea5f274cfc0268e328da7f8ff32a97b530ff36ffc",
+  "baseline_sha256": "eadb76c23b225cf1ca3da21d2c55ed91691620ce7fde18b8c23ebfac0297598a"
+}

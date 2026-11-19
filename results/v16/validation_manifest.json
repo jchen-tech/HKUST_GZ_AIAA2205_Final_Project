@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "1080b1a50025a12cbc60c075f5af78cbf4b68843fa128dc06fc36aa05d238024",
+  "images": 2500,
+  "predictions_sha256": {
+    "v14": "70fbf8fa461511fd4c2e910204f26750baa135fab36deb0e9637713adce9a53f",
+    "ensemble": "36f6c2848f3e8840bc8066f1d826735e15369a8eaa26a247ae8597960cf8b865",
+    "reranked": "156e8bcb04ee29e6f96c56d1ee3d6a370b3646b7ab1f143afefa67859bd63bfa"
+  },
+  "seconds": {
+    "v14": 102.82644109998364,
+    "ensemble": 52.88221910002176,
+    "reranked": 148.25010100001236
+  },
+  "gru_weight": 0.5,
+  "ranker_weights": [
+    0.15,
+    0.6
+  ]
+}

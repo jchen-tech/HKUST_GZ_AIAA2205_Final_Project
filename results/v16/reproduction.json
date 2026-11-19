@@ -1,0 +1,19 @@
+{
+  "validation_rows": 2500,
+  "byte_identical_predictions": true,
+  "validation_csv_sha256": "156e8bcb04ee29e6f96c56d1ee3d6a370b3646b7ab1f143afefa67859bd63bfa",
+  "rebuilt_model_bytes": 197021709,
+  "rebuilt_model_sha256": "dd6b5947acae2a3ed787f9c82b606cd7e0a7e656038d2cc7546ecd99dda73066",
+  "shared_weights_bytes": 23785542,
+  "shared_weights_sha256": "06d6483942bc29088cf1bf6855f0237725dd78ab6a5514d7e00e8c597c15c50d",
+  "image_batch": 6,
+  "decode_batch": 8,
+  "decoder_checks": "18 CPU checks passed, including separate visual inputs and full-prefix reference; trained endpoints passed during rebuilt inference",
+  "test": {
+    "images": 2625,
+    "unique_ids": 2625,
+    "matches_official_image_ids": true,
+    "empty_captions": 0,
+    "csv_sha256": "13f46898e53f96fae243c25b97702a49afb431299a5abca9484555e0431034dc"
+  }
+}
